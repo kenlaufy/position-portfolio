@@ -9,9 +9,8 @@ My position portfolio for T564 Vibe Coding: a scrolling story through six weeks 
 ## What's inside
 
 - `index.html`: the whole page (HTML, CSS and JavaScript in one file)
-- `data/districts.csv`: Massachusetts DESE data used by the week 4 chart (2023–24 average teacher salaries and 2025 retention rates, 393 districts)
 
-The interactive pieces on the page are small re-creations of my weekly projects. The real projects:
+The page focuses on three key experiments (weeks 3, 5 and 6), each with a small playable re-creation and a course reading connected to it. Weeks 1, 2 and 4 appear as short stops along the way. The real projects:
 
 | Week | Project |
 |---|---|
