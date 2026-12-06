@@ -37,7 +37,8 @@ h2{text-shadow:0 2px 30px rgba(245,215,122,.12)}
 .hero{position:relative;min-height:min(calc(100svh - 66px),920px);padding-top:clamp(28px,4vh,56px)!important;display:flex;flex-direction:column;padding-bottom:0}
 .hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px clamp(24px,4vw,64px);align-items:end}
 .hero .wrap h1{grid-row:1/5}
-.hero .scene{position:absolute;left:0;right:0;bottom:0;width:100%;margin:0;height:clamp(120px,min(24vw,32vh),320px);z-index:0}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:0}
+@media(max-width:760px){.hero .ai-note{position:relative;z-index:2;margin:0 0 50px}.hero .scene{position:relative;inset:auto;height:auto;aspect-ratio:2.2;margin:14px calc(-1 * max(5vw,16px)) 6px;width:calc(100% + 2 * max(5vw,16px))}.hero .wrap.hero-grid{padding-bottom:0!important}}
 .hero .cue{margin-inline:calc(-1 * max(5vw,16px))}
 @media(max-width:760px){.hero{min-height:auto}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap h1{grid-row:auto}.hero .scene{margin-top:24px}}
 .hero h1{font-size:clamp(46px,min(7.4vw,11vh),100px);max-width:11ch}
@@ -200,7 +201,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){.js .mlines path{stroke-dashoffset:0}}
 
 /* ===== Act 1: opening ===== */
-.hero .wrap.hero-grid{position:relative;z-index:2;padding-bottom:clamp(110px,min(15vw,20vh),200px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"kicker kicker" "title hook" "note side";gap:12px clamp(24px,4vw,64px);align-items:start}
+.hero .wrap.hero-grid{position:relative;z-index:2;padding-bottom:clamp(120px,18vh,220px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"kicker kicker" "title hook" "title side";gap:12px clamp(24px,4vw,64px);align-items:start}
 .hero-grid .kicker{grid-area:kicker;margin:0;font-size:13px;font-weight:600;letter-spacing:.02em;color:#b9afd3;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .hero-grid h1{grid-area:title;grid-row:auto!important;font-size:clamp(40px,min(6vw,9.5vh),88px)!important;align-self:center}
 .hero-grid .hook{grid-area:hook;margin:4px 0 0;max-width:30ch;font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
@@ -213,14 +214,17 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 .btn-start{background:var(--moon);color:#211a36}
 .btn-pos{border:1px solid rgba(245,215,122,.5);color:var(--moon)}
 .btn-start:focus-visible,.btn-pos:focus-visible,.gate-skip:focus-visible,.skip:focus-visible,.mtabs button:focus-visible{outline:3px solid #8fd0c4;outline-offset:3px}
-.ai-note{grid-area:note;align-self:end;position:relative;z-index:2;margin:0;font-size:12.5px;line-height:1.45;color:#9d93b8;max-width:52ch}
+.ai-note{position:relative;z-index:2;margin:0;font-size:12.5px;line-height:1.45;color:#9d93b8;max-width:52ch}
 .hero .cue{position:absolute;left:0;right:0;bottom:0;z-index:3;background:linear-gradient(transparent,rgba(26,19,40,.9))!important;padding-top:20px}
+@media(min-width:761px){.hero .ai-note{position:absolute;z-index:3;left:max(5vw,16px);bottom:12px;max-width:min(46ch,38vw);font-size:12px;color:#a69cc4;text-shadow:0 1px 0 #0d0918}
+.hero .cue{padding-bottom:12px}}
+
 .scene .labels text{font:italic 600 15px "Public Sans",sans-serif;fill:#d9cff2;paint-order:stroke;stroke:#211a36;stroke-width:4px}
 .scene .gaze{animation:gaze 6s ease-in-out infinite}
 .scene .lens{animation:lens 6s ease-in-out infinite}
 @keyframes gaze{0%,30%{opacity:0}40%,70%{opacity:.9}80%,100%{opacity:0}}
 @keyframes lens{0%,25%{opacity:.25}35%,70%{opacity:1}80%,100%{opacity:.25}}
-@media(max-width:760px){.hero .wrap.hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"kicker" "title" "hook" "side" "note"}.hero-grid h1{align-self:start}.hero-side{align-self:start}.scene .labels text{font-size:20px}}
+@media(max-width:760px){.hero .wrap.hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"kicker" "title" "hook" "side"}.hero-grid h1{align-self:start}.hero-side{align-self:start}.scene .labels text{font-size:20px}}
 /* ===== setup page ===== */
 .bridge{margin:clamp(10px,1.8vh,18px) auto 0;max-width:62ch;text-align:center;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(16px,1.5vw,18px);color:#d8cfee}
 /* ===== experiment scenes ===== */
@@ -369,31 +373,33 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
     <p class="kicker">Ken Liu · T564 Vibe Coding · Position portfolio</p>
     <h1>What the experience needs</h1>
     <p class="hook"><span class="hook-pre">In week 5, I asked AI to build a game.</span> <span class="hook-key">It worked on the first try. After a few rounds, it was boring.</span></p>
-    <p class="ai-note">AI use: Claude helped me build this page and turn my answers and journal notes into short paragraphs. The position, the projects and the ideas are mine.</p>
     <div class="hero-side">
       <div class="hero-cta"><a class="btn-start" href="#before">Begin the story <span aria-hidden="true">↓</span></a><a class="btn-pos" href="#pos">Skip to my position <span aria-hidden="true">→</span></a></div>
       <p class="preview"><span>My position, in short</span>AI can build what I imagine, and it can show me ideas I didn’t have. As of now, it can’t tell what the experience needs.</p>
     </div>
   </div>
-  <svg class="scene" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The Moon, on strike, wants to roll along a path to its bed on a cloud, while an astronomer on the rooftops watches through a telescope">
-    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#211a36"/><stop offset="1" stop-color="#3a2d5c"/></linearGradient>
+  <svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The Moon, on strike, wants to roll along a path to its bed on a cloud, while an astronomer on the rooftops watches through a telescope">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140f24"/><stop offset=".55" stop-color="#211a36"/><stop offset="1" stop-color="#3a2d5c"/></linearGradient>
     <radialGradient id="glow"><stop offset="0" stop-color="#f5d77a" stop-opacity=".45"/><stop offset="1" stop-color="#f5d77a" stop-opacity="0"/></radialGradient>
     <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b6a8e6"/></marker></defs>
-    <rect width="1200" height="320" fill="url(#sky)"/><g class="px" data-px=".25"><g id="hstars"></g></g>
+    <rect x="-600" width="2400" height="700" fill="url(#sky)"/><g class="px" data-px=".25"><g id="hstars"></g></g>
+    <g transform="translate(0 380)">
     <path d="M140 200 C 330 90, 560 80, 760 120 S 960 150, 1000 150" fill="none" stroke="#8b7cc0" stroke-width="2" stroke-dasharray="6 9" marker-end="url(#arrow)"/>
     <line class="gaze" x1="112" y1="193" x2="292" y2="128" stroke="#f5d77a" stroke-width="2" stroke-dasharray="3 6"/>
     <g class="px" data-px=".12"><g class="hmoon"><circle cx="300" cy="118" r="70" fill="url(#glow)"/>
     <g transform="translate(300 118)"><circle r="30" fill="#f2cf6b"/><path d="M0 -30 A30 30 0 0 1 0 30 A22 30 0 0 0 0 -30Z" fill="#e2b94f" opacity=".5"/><g id="heyes"><ellipse cx="-9" cy="-3" rx="5.5" ry="6" fill="#fff8e6"/><ellipse cx="9" cy="-3" rx="5.5" ry="6" fill="#fff8e6"/><circle class="pup" cx="-9" cy="-3" r="2.8" fill="#3b2c14"/><circle class="pup" cx="9" cy="-3" r="2.8" fill="#3b2c14"/></g><path d="M-5 12 q5 3 10 0" stroke="#5a4520" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></g></g>
     <g class="px" data-px=".08"><g transform="translate(985 110)"><ellipse cx="40" cy="44" rx="78" ry="26" fill="#8d82ad"/><circle cx="0" cy="38" r="26" fill="#9a90b8"/><circle cx="50" cy="28" r="32" fill="#a39ac0"/><circle cx="92" cy="40" r="22" fill="#968cb5"/><rect x="18" y="8" width="84" height="26" rx="8" fill="#5e5490"/><rect x="-14" y="10" width="34" height="20" rx="6" fill="#ece6f7"/></g></g>
-    <g class="px" data-px="-.04"><path fill="#1a1328" d="M0 250H120V215L170 185L220 215V250H260V205H330V170H362V205H420V240H470L520 200L570 240V250H640V195H760V250H800L850 210L900 250H930V220H1040V250H1080V230H1200V320H0Z"/>
+    <g class="px" data-px="-.04"><rect x="-600" y="250" width="2400" height="120" fill="#1a1328"/><path fill="#1a1328" d="M0 250H120V215L170 185L220 215V250H260V205H330V170H362V205H420V240H470L520 200L570 240V250H640V195H760V250H800L850 210L900 250H930V220H1040V250H1080V230H1200V320H0Z"/>
     <g fill="#e6b45a" opacity=".85" id="hwin"></g>
     <g transform="translate(70 212)" stroke-linecap="round"><line x1="0" y1="38" x2="14" y2="8" stroke="#8d82ad" stroke-width="4"/><line x1="28" y1="38" x2="14" y2="8" stroke="#8d82ad" stroke-width="4"/><line x1="-6" y1="2" x2="40" y2="-18" stroke="#a39ac0" stroke-width="10"/><circle class="lens" cx="42" cy="-19" r="5" fill="#f5d77a"/></g></g>
     <g class="labels" aria-hidden="true">
-      <text x="344" y="112">the Moon, on strike</text>
-      <text x="968" y="168" text-anchor="end">its bed</text>
-      <text x="150" y="170">the astronomer, watching</text>
+      <text x="300" y="72" text-anchor="middle">the Moon, on strike</text>
+      <text x="1046" y="96" text-anchor="middle">its bed</text>
+      <text x="16" y="146">the astronomer, watching</text>
+    </g>
     </g>
   </svg>
+  <p class="ai-note">AI use: Claude helped me build this page and turn my answers and journal notes into short paragraphs. The position, the projects and the ideas are mine.</p>
   <a class="cue" href="#before">Follow the Moon through six weeks <span>↓</span></a>
 </header>
 
@@ -614,7 +620,7 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
 <script>
 {
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-document.getElementById('hstars').innerHTML=Array.from({length:70},(_,i)=>`<circle class="${i%5?'':'tw'}" style="animation-delay:${(i%7)*.35}s" cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*170).toFixed(0)}" r="${(rnd()*1.4+.4).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
+document.getElementById('hstars').innerHTML=Array.from({length:140},(_,i)=>`<circle class="${i%5?'':'tw'}" style="animation-delay:${(i%7)*.35}s" cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*600).toFixed(0)}" r="${(rnd()*1.4+.4).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
 document.getElementById('hwin').innerHTML=[[140,225],[190,228],[280,215],[300,232],[340,182],[440,248],[530,222],[660,210],[700,210],[730,230],[860,232],[950,232],[990,232],[1110,240]].map(([x,y])=>`<rect x="${x}" y="${y}" width="9" height="11"/>`).join('');
 
 /* reveal on scroll (progressive: content is visible if this never runs) */
@@ -648,7 +654,7 @@ document.querySelectorAll('[data-stop] .wk').forEach(el=>{const sec=el.closest('
 
 /* hero Moon follows the pointer, and blinks */
 {const pups=[...document.querySelectorAll('#heyes .pup')],base=[-9,9],hs=document.querySelector('.scene');
- addEventListener('pointermove',e=>{const r=hs.getBoundingClientRect();if(r.bottom<0)return;const mx=r.left+r.width*(300/1200),my=r.top+r.height*(118/320);const a=Math.atan2(e.clientY-my,e.clientX-mx),d=Math.min(2.6,Math.hypot(e.clientX-mx,e.clientY-my)/60);
+ addEventListener('pointermove',e=>{const r=hs.getBoundingClientRect();if(r.bottom<0)return;const mb=document.querySelector('.hmoon g circle').getBoundingClientRect(),mx=mb.left+mb.width/2,my=mb.top+mb.height/2;const a=Math.atan2(e.clientY-my,e.clientX-mx),d=Math.min(2.6,Math.hypot(e.clientX-mx,e.clientY-my)/60);
   pups.forEach((p,i)=>{p.setAttribute('cx',(base[i]+Math.cos(a)*d).toFixed(2));p.setAttribute('cy',(-3+Math.sin(a)*d).toFixed(2))})},{passive:true});
  const eyes=document.getElementById('heyes');setInterval(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;eyes.style.transformBox='fill-box';eyes.style.transformOrigin='center';eyes.style.transition='transform .12s';eyes.style.transform='scaleY(.1)';setTimeout(()=>eyes.style.transform='',140)},4200)}
 
