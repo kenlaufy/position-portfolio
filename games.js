@@ -30,7 +30,7 @@ function moonGame(root, v) {
     <div class="mk-stage"><canvas aria-label="The Moon game, ${E.name}"></canvas>
       <div class="mk-card"><h4>The Moon Is Quietly on Strike</h4><p class="mk-goal">${E.name} · ${E.goal}</p><p>Hold to roll. Get to bed before sunrise without being seen moving. Get seen once and the night starts over.</p><p class="mk-sub">${E.about}</p><button type="button" class="mk-start">Start</button></div>
       <div class="mk-banner" hidden><b></b><span></span></div></div>
-    <button type="button" class="mk-hold" disabled>Hold to roll<small>or focus here and hold Space</small></button>`;
+    <button type="button" class="mk-hold" disabled>Press Start to play<small>then hold to roll</small></button>`;
   const cv = $('canvas', root), cx = cv.getContext('2d'), hold = $('.mk-hold', root), card = $('.mk-card', root), banner = $('.mk-banner', root), status = $('.mk-status', root);
   let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const stars = Array.from({ length: 120 }, () => ({ x: rnd() * W, y: rnd() * 560, r: rnd() * 2 + 0.6, p: rnd() * 6 }));
@@ -124,7 +124,7 @@ function moonGame(root, v) {
     cx.fillStyle = 'rgba(255,154,138,.6)'; cx.fillRect(S.safe - 2, pathY(S.safe) + 56, 4, 18);
   }
   function loop(now) { const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now; step(dt); draw(); raf = visible ? requestAnimationFrame(loop) : 0; }
-  const begin = () => { card.hidden = true; banner.hidden = true; reset(); S.mode = 'play'; hold.disabled = false; setStatus(); $('.mk-t', root).textContent = fmt(S.time); hold.focus({ preventScroll: true }); };
+  const begin = () => { card.hidden = true; banner.hidden = true; reset(); S.mode = 'play'; hold.disabled = false; hold.innerHTML = 'Hold to roll<small>or focus here and hold Space</small>'; setStatus(); $('.mk-t', root).textContent = fmt(S.time); hold.focus({ preventScroll: true }); };
   $('.mk-start', root).addEventListener('click', begin);
   const press = (e) => { if (e) e.preventDefault(); if (S.mode === 'dead' || S.mode === 'won') { begin(); return; } if (S.mode === 'play') holding = true; };
   const release = () => { holding = false; };
@@ -132,7 +132,7 @@ function moonGame(root, v) {
   hold.addEventListener('keydown', (e) => { if (e.code === 'Space' && !e.repeat) press(e); }); hold.addEventListener('keyup', (e) => { if (e.code === 'Space') release(); });
   hold.addEventListener('blur', release);
   onScreen(root, () => { visible = true; if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }, () => { visible = false; holding = false; });
-  root._pause = () => { holding = false; if (S.mode === 'play') { S.mode = 'ready'; card.hidden = false; hold.disabled = true; } };
+  root._pause = () => { holding = false; if (S.mode === 'play') { S.mode = 'ready'; card.hidden = false; hold.disabled = true; hold.innerHTML = 'Press Start to play<small>then hold to roll</small>'; } };
 }
 
 /* ============ Week 6: The Vanishing ============ */
