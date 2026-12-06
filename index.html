@@ -365,6 +365,34 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
 .tw{animation:tw 2.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 @media(max-width:760px){.two,.stop{grid-template-columns:minmax(0,1fr)}.stop .num{font-size:64px}.route text.lab{display:none}.two>.widget,.stop>.widget{order:2}}
+
+/* ===== desktop layout pass (screens wider than 900px) ===== */
+/* 1. no ghost numbers behind the key experiments */
+.key::before{content:none!important}
+@media(min-width:901px){
+  /* 2. sunrise: bigger bed and a clearer sun */
+  .bedmoon{width:clamp(240px,30vw,420px)!important;top:14%!important}
+  .pos .sun{width:680px;height:680px;margin-left:-340px;bottom:-430px!important;background:radial-gradient(#fff3cf,#ffd690 28%,#f7a867e6 50%,rgba(247,168,103,0) 70%)!important}
+  /* 3. setup cards: easier to read */
+  .before .tcard p{font-size:15.5px!important;line-height:1.5!important}
+  .before .tcard blockquote{font-size:16px!important;line-height:1.42!important;margin:8px 0 10px!important}
+  .before .tcard h3{font-size:22px!important;margin:2px 0 6px!important}
+  .before{padding-block:clamp(14px,2.2vh,22px)!important}
+  .before .bridge{max-width:90ch!important}
+  .before .bridge{margin-top:10px!important}
+  .before .trio{gap:22px}
+  /* 4. Moon game gets more of the row */
+  .moonrow{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)!important}
+  .moonstage .lite.mk{font-size:clamp(15px,1.1vw,17px)}
+  /* 5. the skip-without-clicking link sits under the mosaic, centred and easier to see */
+  .skiprow:not(.center){text-align:center}
+  .skiprow .gate-skip{font-size:16px!important;padding:8px 4px!important}
+  /* 6. map: vertically centred, with more room between the columns */
+  #map{min-height:calc(100svh - 66px);display:flex;align-items:center}
+  #map .wrap{width:100%}
+  .mapgrid{gap:clamp(24px,3vw,48px)}
+  .mapsum{margin-top:clamp(28px,5vh,56px)!important}
+}
 </style>
 </head>
 <body>
