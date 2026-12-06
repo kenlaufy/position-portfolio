@@ -80,7 +80,18 @@ blockquote{border-left:0;background:linear-gradient(var(--teal),var(--teal)) no-
 @media(max-width:760px){.key::before{font-size:150px;top:6px;right:8px}.read::before{font-size:110px}}
 
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px;scroll-padding-bottom:80px}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory;scroll-padding:0 0 calc(66px + env(safe-area-inset-bottom,0px))}
+/* page turns: every week is one screen that snaps into place */
+.hero,main>section{scroll-snap-align:start}
+footer{scroll-snap-align:end}
+main>section{min-height:calc(100svh - 66px - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center}
+main>section>.wrap{width:100%}
+.page{scroll-snap-align:start;scroll-margin-top:clamp(20px,5vh,56px)}
+.readrow{max-width:820px;margin:clamp(28px,5vh,60px) auto 0;width:100%}
+.readrow .read{margin-top:0}
+.key{padding-block:clamp(48px,7vh,96px)!important}
+@media (prefers-reduced-motion:reduce){html{scroll-snap-type:y proximity}}
+@media (pointer:fine){html{scroll-snap-type:none}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip;transition:background-color .25s linear}
 img{max-width:100%;display:block}
 a{color:var(--teal)}
@@ -274,7 +285,7 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
       <p class="story" style="margin-top:16px">I built a small tool that tells you which credit card to use for each purchase.</p>
       <blockquote>AI can help turn an idea into an interface, but a screen that looks complete does not prove that its reward recommendations are accurate or useful.<cite>My design journal, week 2</cite></blockquote>
       <blockquote>My role is to question the assumptions behind the recommendations and check the information they use.<cite>My design journal, week 2</cite></blockquote>
-      <div class="read"><div class="who">Weizenbaum, two weeks later</div><p>When I read Weizenbaum in week 4, I wrote: “A response can sound natural and convincing without showing whether the system understood my intention.” That was CardWise. The screen looked finished, but nothing on it told me whether the recommendation was actually right. I ran into the same thing again, much harder, in week 5.</p></div>
+      <div class="read page"><div class="who">Weizenbaum, two weeks later</div><p>When I read Weizenbaum in week 4, I wrote: “A response can sound natural and convincing without showing whether the system understood my intention.” That was CardWise. The screen looked finished, but nothing on it told me whether the recommendation was actually right. I ran into the same thing again, much harder, in week 5.</p></div>
       <a class="go" href="https://cardwiseprototype.lovable.app/">Try CardWise</a>
     </div>
   </div>
@@ -289,11 +300,12 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
         <p class="story" style="margin-top:16px">I remixed “240127a” by okazz into a neon mosaic. Click it and the tiles burst like confetti, then drift back into place, as if the picture heals itself.</p>
         <blockquote>AI helped me explore the remix, but I still had to decide how I wanted it to look and how clicking on it should feel.<cite>My design journal, week 3</cite></blockquote>
         <blockquote>I learned to judge the result by playing with it, not just looking at it.<cite>My design journal, week 3</cite></blockquote>
-        <div class="read"><div class="who">Dreyfus, looking back</div><blockquote>“…microscopes and telescopes are useless without the selecting and interpreting eye itself.”<cite>What Computers Can't Do, p. 213</cite></blockquote><p>AI could write the code for the burst. What it couldn't do was decide how the click should feel. In my journal I wrote that putting the feeling into words is what made the idea clear: “bright neon colors, a playful burst, and a gentle return. Those choices gave the remix its direction.” I hadn't read Dreyfus yet, but looking back, I was already doing what he describes. It took week 5 for me to see it.</p></div>
+        
         <a class="go" href="https://openprocessing.org/@kenliu/3055631">Open the real Neon Pop Mosaic</a>
       </div>
       <div class="rv"><div class="mos" id="mos"><canvas aria-label="Clickable mosaic, a small re-creation"></canvas><span>Click me · a small re-creation</span></div></div>
     </div>
+    <div class="rv page readrow"><div class="read"><div class="who">Dreyfus, looking back</div><blockquote>“…microscopes and telescopes are useless without the selecting and interpreting eye itself.”<cite>What Computers Can't Do, p. 213</cite></blockquote><p>AI could write the code for the burst. What it couldn't do was decide how the click should feel. In my journal I wrote that putting the feeling into words is what made the idea clear: “bright neon colors, a playful burst, and a gentle return. Those choices gave the remix its direction.” I hadn't read Dreyfus yet, but looking back, I was already doing what he describes. It took week 5 for me to see it.</p></div></div>
   </div>
 </section>
 
@@ -323,7 +335,7 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
     </div>
     <div class="stage rv" data-game="1"></div>
     <p class="gl">Version 1, like the first one AI built. A small re-creation for this page, not my actual game.</p>
-    <div class="two" style="align-items:start;margin-top:28px">
+    <div class="two page" style="align-items:start;margin-top:28px">
       <div class="rv">
         <blockquote>The game was way too easy since there was ample time for the user to complete, which makes it less fun after a few rounds, because we all like challenging things.<cite>Me</cite></blockquote>
         <div class="read">
@@ -341,7 +353,7 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
         <p class="story" style="margin-top:22px">Making it harder was my idea, and so were the pieces that did it: eight nights, falling stars, sweeping searchlights, quick retries, a death counter, and marks where you failed before.</p>
       </div>
     </div>
-    <p class="story rv" style="margin-top:20px">Now the version with my changes: less time, a quicker astronomer, and stars falling where you're headed.</p>
+    <p class="story rv page" style="margin-top:20px">Now the version with my changes: less time, a quicker astronomer, and stars falling where you're headed.</p>
     <div class="stage rv" data-game="2"></div>
     <p class="gl">Version 2, with my changes. Also a small re-creation. <a href="https://moononstrike.lovable.app/moon.html">Play the real game, all eight nights</a>.</p>
   </div>
@@ -355,12 +367,7 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
       <h2>In the mind of the critic</h2>
       <p class="story" style="margin-top:16px">I built a browser trick where you pick one of six cards in your head, tap the shadow's eye three times, and see your card disappear.</p>
       <p>Claude built the cards and the eye. The idea of the trick and its pacing were mine. And pacing is really the pause before the reveal, the moment that makes it feel like magic or not. You can only judge that by watching someone go through it.</p>
-      <div class="read">
-        <div class="who">Minsky</div>
-        <blockquote>“…this is really not a matter of what's in the mind of the artist, but of what's in the mind of the critic.”<cite>“Why People Think Computers Can't,” p. 5</cite></blockquote>
-        <p>My week 6 note asked whether the magic comes from the reveal or from the pause before it. Either way, the answer lives in the person watching.</p>
-        <p>Minsky says creativity is decided in the mind of the critic, the person experiencing the work. I agree. Whether my Moon game is fun, or my trick feels like magic, is decided by the player, not by the code. Right now I can play my game and get bored. AI can't. So for now, the person who can experience the work has to be the one who judges it.</p>
-      </div>
+      
       <a class="go" href="https://kenlaufy.github.io/the-vanishing/">Try The Vanishing</a>
     </div>
     <div class="rv widget van" id="van">
@@ -372,6 +379,12 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
       <p class="wtag" style="color:#b4abc6">A small re-creation of The Vanishing.</p>
     </div>
   </div>
+  <div class="wrap page readrow"><div class="rv"><div class="read">
+        <div class="who">Minsky</div>
+        <blockquote>“…this is really not a matter of what's in the mind of the artist, but of what's in the mind of the critic.”<cite>“Why People Think Computers Can't,” p. 5</cite></blockquote>
+        <p>My week 6 note asked whether the magic comes from the reveal or from the pause before it. Either way, the answer lives in the person watching.</p>
+        <p>Minsky says creativity is decided in the mind of the critic, the person experiencing the work. I agree. Whether my Moon game is fun, or my trick feels like magic, is decided by the player, not by the code. Right now I can play my game and get bored. AI can't. So for now, the person who can experience the work has to be the one who judges it.</p>
+      </div></div></div>
 </section>
 
 <section class="band pos" id="pos" data-stop="Sunrise">
@@ -548,6 +561,19 @@ document.querySelectorAll('.rv h2').forEach(h2=>{const words=h2.textContent.trim
  [...claim.childNodes].forEach(wrap);const ws=[...claim.querySelectorAll('.cw')];let tk=false;
  const light=()=>{tk=false;const r=claim.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh*.9-r.top)/(r.height+vh*.3)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n))};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)ws.forEach(w=>w.classList.add('lit'));else{addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(light)}},{passive:true});light()}}}
+
+
+/* page turns on computers: one wheel gesture or arrow key = one page; phones use native snapping */
+if(matchMedia('(pointer:fine)').matches){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let pts=[];const calc=()=>{pts=[...document.querySelectorAll('.hero,main>section,.page,footer')].map(e=>{const m=parseFloat(getComputedStyle(e).scrollMarginTop)||0;return Math.max(0,Math.round(e.getBoundingClientRect().top+scrollY-m))});pts=[...new Set(pts)].sort((a,b)=>a-b);const max=document.documentElement.scrollHeight-innerHeight;pts=pts.map(p=>Math.min(p,max))};
+ calc();addEventListener('resize',calc);addEventListener('load',calc);setTimeout(calc,1500);
+ let busy=false,lastWheel=0,unlock=0;
+ const go=dir=>{calc();const y=scrollY;let t=dir>0?pts.find(p=>p>y+8):[...pts].reverse().find(p=>p<y-8);if(t===undefined)return;busy=true;scrollTo({top:t,behavior:reduce?'auto':'smooth'});unlock=performance.now()+(reduce?150:750)};
+ addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();const now=performance.now(),gap=now-lastWheel;lastWheel=now;if(busy){if(now>unlock&&gap>180)busy=false;else return}if(Math.abs(e.deltaY)<2)return;go(Math.sign(e.deltaY))},{passive:false});
+ addEventListener('keydown',e=>{if(e.target instanceof Element&&e.target.closest('input,textarea,select,button,canvas,[contenteditable]'))return;const k=e.key;let d=0;if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))d=1;else if(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))d=-1;else if(k==='Home'){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}else if(k==='End'){e.preventDefault();scrollTo({top:document.documentElement.scrollHeight,behavior:reduce?'auto':'smooth'});return}if(!d)return;e.preventDefault();if(busy&&performance.now()<unlock)return;busy=false;go(d)});
+ setInterval(()=>{if(busy&&performance.now()>unlock&&performance.now()-lastWheel>180)busy=false},200);
+}
 
 }
 </script>
