@@ -10,11 +10,13 @@ My position portfolio for T564 Vibe Coding: a scrolling story through six weeks 
 
 - `index.html` contains the six chapters, readings, project links, and closing position.
 - `story.css` and `widgets.css` style the essay and its embedded projects.
-- `story.js` runs the chapter navigation, mosaic, and Moon playtest. `projects.js` runs the other four experiments.
+- `story.js` runs the chapter navigation, the mosaic and the Moon version switch. `projects.js` runs the week 4 charts. `embeds.js` loads the real projects when you press Play.
+- `games/` holds copies of my real Moon game and The Vanishing. `games/moon.html?original` replays the Moon game with first-version settings (one night, 45 seconds, no hazards).
+- `assets/posters/` holds cover screenshots from my design journal.
 - `assets/` contains the illustrations, responsive cover, and locally served fonts with their licenses.
 - `data/districts.csv`: Massachusetts DESE data used by the week 4 chart (2023–24 average teacher salaries and 2025 retention rates, 393 districts)
 
-The interactive pieces on the page are small re-creations of my weekly projects. The real projects:
+Weeks 1, 2, 5 and 6 embed my real projects. Week 3 is a small re-creation of the mosaic (OpenProcessing can't be embedded), and week 4 rebuilds my charts from the real data. The real projects:
 
 | Week | Project |
 |---|---|

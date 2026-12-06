@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="story.css">
 <script src="story.js" defer></script>
 <script src="projects.js" defer></script>
+<script src="embeds.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#chapters">Skip to chapters</a>
@@ -80,58 +81,11 @@
 <noscript><p class="no-script">The essay and original project links are available below. Enable JavaScript to play the embedded experiments.</p></noscript>
 <section class="chapter chapter-1" id="w1" data-location="Week 01 / 06" aria-labelledby="title-1"><div class="content-width"><div class="chapter-grid">
   <div class="chapter-copy"><p class="eyebrow chapter-label"><span>Week 01</span><i></i>The Fishmonger’s Son</p><h2 id="title-1">A story became a market.</h2><p class="story-lead">I gave Lovable only the story from my design journal, and it gave me a playable interactive story in a short period of time. At the start, I saw AI mostly as a fast builder. I thought the hardest part of making something was the code, and AI could do the code.</p><blockquote>AI is a partner with technical knowledge that can help me bring my ideas into live products. It made building things have less barriers for people without a coding background.<cite>What I believed at the start</cite></blockquote></div>
-  <div class="experiment"><header class="experiment-head"><div class="instrument-light" aria-hidden="true"></div><div><h3>Price a fish</h3><p>Move Ming’s price. When do the shoppers cross the market?</p></div></header><div class="widget" id="fish">
-      <svg class="fsc" viewBox="0 0 520 278" role="img" aria-label="Ming and Mrs. Tan sell fish at two harbor stalls. The dots move between them as Ming changes his price.">
-        <defs>
-          <linearGradient id="harbor-sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#263342"/><stop offset="1" stop-color="#79878b"/></linearGradient>
-          <pattern id="quay" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 1h26M9 1v6m-9 0h26m-5 0v6" fill="none" stroke="#8a8177" stroke-width=".6" opacity=".35"/></pattern>
-          <g id="market-stall">
-            <path d="M8 48h5v82H8zm144 0h5v82h-5z" fill="#d1a672"/>
-            <path d="M-3 44 12 17h138l17 27-4 9H1z" fill="currentColor" stroke="#252735" stroke-width="1.5"/>
-            <path d="m20 18-11 26h15l8-26zm30 0-7 26h14l5-26zm31 0-1 26h13l-1-26zm31 0 4 26h14l-7-26zm29 0 10 26h13l-13-26z" fill="#e0c6a1"/>
-            <path d="M0 45h165" stroke="#302a30" opacity=".7"/>
-            <path d="M16 104h133v25H16z" fill="#9c7354"/><path d="M11 100h144v7H11z" fill="#d0a878"/>
-            <path d="M20 111h125m-116 5h108m-115 6h121" stroke="#574a43" fill="none"/>
-            <path d="M43 96q2-21 19-21t22 21z" fill="#706c73"/><circle cx="62" cy="68" r="9" fill="#d7ac8b"/><path d="M51 66q4-16 18-8l3 8z" fill="#303c48"/>
-            <g fill="#b6d0c7" stroke="#455d63" stroke-width="1"><path d="m17 94 7-4v3q9-7 17 1-8 5-17 1v3z"/><path d="m44 96 7-4v3q9-7 17 1-8 5-17 1v3z"/><path d="m72 93 7-4v3q9-7 17 1-8 5-17 1v3z"/></g>
-            <rect x="107" y="65" width="40" height="25" rx="2" fill="#283233" stroke="#d6b68b"/>
-          </g>
-        </defs>
-        <rect width="520" height="204" fill="url(#harbor-sky)"/>
-        <circle cx="447" cy="31" r="11" fill="#edcd94"/>
-        <g fill="#323e47"><path d="M0 119h26V97l14-12 15 12v22h25v-15h42v21h75v-11h46v20h56v-23h27v20h43v-24h30v19h30v-28l21-15 17 15v21h33v14h40v24H0z"/></g>
-        <g stroke="#d4b48e" fill="none" opacity=".65"><path d="M220 146h96m-107 8h61m7 5h37m-279-7h32m388 3h46"/><path d="M234 138l14-22v22zm18 0v-32l16 32z"/><path d="M232 141h39l-5 5h-28z"/></g>
-        <path d="M0 5q130 48 260 14T520 9" fill="none" stroke="#242632"/>
-        <g fill="#f1ce90"><circle cx="46" cy="18" r="2"/><circle cx="114" cy="29" r="2"/><circle cx="187" cy="31" r="2"/><circle cx="253" cy="21" r="2"/><circle cx="333" cy="7" r="2"/></g>
-        <rect y="175" width="520" height="103" fill="#45464b"/><rect y="175" width="520" height="103" fill="url(#quay)"/>
-        <g transform="translate(38 42)"><use href="#market-stall" color="#b86e55"/><text id="fpt" x="127" y="82" text-anchor="middle" fill="#fff2d4" font-weight="700" font-size="13">$8</text></g>
-        <g transform="translate(317 42)"><use href="#market-stall" color="#55838a"/><text x="127" y="82" text-anchor="middle" fill="#fff2d4" font-weight="700" font-size="13">$9</text></g>
-        <g fill="#fff0d6" font-family="Georgia,serif" font-size="16" text-anchor="middle"><text x="120" y="189">Ming</text><text x="400" y="189">Mrs. Tan · 18 fish</text></g>
-        <g id="shoppers" stroke="#292b32" stroke-width="1"></g>
-      </svg>
-      <div class="wbody">
-        <label class="wl" for="fp">Ming's price per fish <b id="fpv">$8.00</b></label>
-        <input type="range" id="fp" min="4" max="16" step="0.5" value="8">
-        <div class="stats"><span>Sold <b id="fq">0</b></span><span>Revenue <b id="fr">$0</b></span><span>Cost <b id="fc">$0</b></span><span>Profit <b id="fpr">$0</b></span></div>
-        <div class="curve"><svg role="img" id="fcv" aria-label="Profit at each price"></svg></div>
-        <p class="gl" id="fmsg"></p>
-        <p class="wtag">From the Price Lab. Each fish costs $4. Each of the 40 shoppers has a maximum price.</p>
-      </div>
-    </div></div>
+  <div class="experiment"><header class="experiment-head"><div class="instrument-light" aria-hidden="true"></div><div><h3>Run the stall</h3><p>My actual game: four days, one stall, one stubborn rival. Try the Price lab tab.</p></div></header><div class="embed" data-src="https://fishmarket-econ.lovable.app/" data-title="The Fishmonger’s Son" style="--eh:680px"><img class="poster" src="assets/posters/fish.jpg" alt="The Fishmonger's Son: Ming's and Mrs. Tan's fish stalls" loading="lazy"><button class="play-here" type="button"><span aria-hidden="true">▶</span> Play The Fishmonger’s Son here</button><span class="embed-tag">My real project</span></div></div>
 </div><div class="chapter-foot"><a class="project-link" href="https://fishmarket-econ.lovable.app/">Play The Fishmonger’s Son <span aria-hidden="true">↗</span></a><a class="next" href="#w2">Next <span>·</span> The wallet <span aria-hidden="true">↓</span></a></div></div></section>
 <section class="chapter chapter-2" id="w2" data-location="Week 02 / 06" aria-labelledby="title-2"><div class="content-width"><div class="chapter-grid">
   <div class="chapter-copy"><p class="eyebrow chapter-label"><span>Week 02</span><i></i>CardWise</p><h2 id="title-2">A screen that looks complete.</h2><p class="story-lead">I built CardWise to tell me which card to use for a purchase.</p><blockquote>AI can help turn an idea into an interface, but a screen that looks complete does not prove that its reward recommendations are accurate or useful.<cite>My design journal, week 2</cite></blockquote><blockquote>My role is to question the assumptions behind the recommendations and check the information they use.<cite>My design journal, week 2</cite></blockquote></div>
-  <div class="experiment"><header class="experiment-head"><div class="instrument-light" aria-hidden="true"></div><div><h3>Choose a card</h3><p>Try a grocery purchase. Then tell the wallet you’ve already used the reward cap.</p></div></header><div class="widget cw" id="cw">
-      <div class="wbody">
-        <div class="cwh">Which card should I use?</div>
-        <div class="cwrow"><label class="wl" for="cwa">Amount ($)</label><input id="cwa" type="number" min="1" max="5000" value="100" inputmode="decimal"></div>
-        <div class="chips" id="cwc" role="group" aria-label="Category"></div>
-        <label class="chk"><input type="checkbox" id="cwcap"> Everyday Rewards' 5% grocery cap is already used this quarter</label>
-        <div class="rec" id="cwrec" aria-live="polite"></div>
-        <div id="cwlist"></div>
-        <p class="wtag">Illustrative reward rates from a simplified demo wallet.</p>
-      </div>
-    </div></div>
+  <div class="experiment"><header class="experiment-head"><div class="instrument-light" aria-hidden="true"></div><div><h3>Ask the wallet</h3><p>My actual tool. Press “Try demo”, then compare a purchase.</p></div></header><div class="embed" data-src="https://cardwiseprototype.lovable.app/" data-title="CardWise" style="--eh:680px"><img class="poster" src="assets/posters/cardwise.jpg" alt="CardWise: which card should I use, with a recommended card" loading="lazy"><button class="play-here" type="button"><span aria-hidden="true">▶</span> Play CardWise here</button><span class="embed-tag">My real project</span></div></div>
 </div><div class="chapter-foot"><a class="project-link" href="https://cardwiseprototype.lovable.app/">Try CardWise <span aria-hidden="true">↗</span></a><a class="next" href="#w3">Next <span>·</span> The mosaic <span aria-hidden="true">↓</span></a></div></div></section>
 <section class="chapter chapter-3" id="w3" data-location="Week 03 / 06" aria-labelledby="title-3"><div class="content-width"><div class="chapter-grid">
   <div class="chapter-copy"><p class="eyebrow chapter-label"><span>Week 03</span><i></i>Neon Pop Mosaic</p><h2 id="title-3">I had to touch it.</h2><p class="story-lead">I remixed “240127a” by okazz into a neon mosaic. My favorite part is watching the pieces come back together after a click.</p><blockquote>AI helped me explore the remix, but I still had to decide how I wanted it to look and how clicking on it should feel.<cite>My design journal, week 3</cite></blockquote><blockquote>I learned to judge the result by playing with it, not just looking at it.<cite>My design journal, week 3</cite></blockquote></div>
@@ -159,9 +113,9 @@
 <p class="story-lead">The Moon has one job. Reach its bed before sunrise. Roll while the astronomer looks away. Freeze when the telescope turns.</p></div>
 <div class="playtest">
   <div class="playtest-head"><h3>Play the turning point</h3><div class="version-switch" role="group" aria-label="Moon game version"><button type="button" aria-pressed="true" aria-controls="original-game" data-version="1">Original</button><button type="button" aria-pressed="false" aria-controls="revised-game" data-version="2">Revision</button></div></div>
-  <p class="version-note" id="version-note" aria-live="polite">60 seconds to reach bed. The astronomer takes a long look away.</p>
-  <div class="stage" id="original-game" data-game="1"></div><div class="stage" id="revised-game" data-game="2" hidden></div>
-  <p class="play-caption">Hold the button or Space to roll. Release to freeze. These are small re-creations of the two versions.</p>
+  <p class="version-note" id="version-note" aria-live="polite">The first version: one night, 45 seconds, a slow astronomer, nothing falling.</p>
+  <div class="embed moon" id="original-game" data-game="1" data-src="games/moon.html?original" data-title="The Moon Is Quietly on Strike, first version" style="--eh:560px"><img class="poster" src="assets/posters/moon.jpg" alt="The Moon game: the Moon rolling over night rooftops toward a bed on a cloud" loading="lazy"><button class="play-here" type="button"><span aria-hidden="true">▶</span> Play the first version</button><span class="embed-tag">My real game · first-version settings</span></div><div class="embed moon" id="revised-game" data-game="2" data-src="games/moon.html" data-title="The Moon Is Quietly on Strike" style="--eh:560px" hidden><img class="poster" src="assets/posters/moon.jpg" alt="The Moon game: hit by a falling star, BONK" loading="lazy"><button class="play-here" type="button"><span aria-hidden="true">▶</span> Play my revision</button><span class="embed-tag">My real game · eight nights</span></div>
+  <p class="play-caption">This is my actual game. The first version uses the same game with first-version settings: one night, lots of time, no stars or searchlights.</p>
   <fieldset class="verdict" hidden><legend>Which would you play again?</legend>
     <div class="verdict-options">
       <label><input type="radio" name="verdict" value="original">The original</label>
@@ -184,14 +138,7 @@
         <blockquote>“…this is really not a matter of what's in the mind of the artist, but of what's in the mind of the critic.”<cite>“Why People Think Computers Can't,” p. 5</cite></blockquote>
         <p>My week 6 note asked how much of the trick's magic comes from the reveal itself and how much comes from the pause before it. Either way, it is decided by the person experiencing it.</p>
         <p>Minsky says creativity is decided in the mind of the critic, the person experiencing the work. I agree. Whether the Moon game is fun is decided by the player, not by the code. Right now I can play my game and feel bored. AI can't. So for now, the person who can experience the work has to be the one who judges it.</p></div></div>
-  <div class="experiment"><header class="experiment-head"><div class="instrument-light" aria-hidden="true"></div><div><h3>Try the trick</h3><p>Keep your chosen card in mind until the reveal.</p></div></header><div class="widget van" id="van">
-      <div class="vact" id="vact">Act I · The choice</div>
-      <p class="vsay" id="vsay" aria-live="polite">Pick any of these six cards in your mind. Remember it well.</p>
-      <div class="vcards" id="vcards"></div>
-      <button class="veye" id="veye" hidden aria-label="Tap the shadow's eye"><svg viewBox="0 0 120 70"><path d="M60 8C30 8 10 35 10 35s20 27 50 27 50-27 50-27S90 8 60 8z" fill="#2a2142" stroke="#7a6da3" stroke-width="3"/><circle id="vpupil" cx="60" cy="35" r="14" fill="#f5d77a"/><circle cx="60" cy="35" r="6" fill="#140f22"/></svg><span id="vtaps">Tap 0 of 3</span></button>
-      <button class="vbtn" id="vgo">I've chosen my card</button>
-      <p class="wtag">A small re-creation of The Vanishing.</p>
-    </div></div>
+  <div class="experiment"><header class="experiment-head"><div class="instrument-light" aria-hidden="true"></div><div><h3>Try the trick</h3><p>My actual trick. Keep your chosen card in mind until the reveal.</p></div></header><div class="embed" data-src="games/vanishing.html" data-title="The Vanishing" style="--eh:640px"><img class="poster" src="assets/posters/vanishing.jpg" alt="The Vanishing: your card is gone, five cards remain beside a shadow figure" loading="lazy"><button class="play-here" type="button"><span aria-hidden="true">▶</span> Play The Vanishing here</button><span class="embed-tag">My real project</span></div></div>
 </div><div class="chapter-foot"><a class="project-link" href="https://kenlaufy.github.io/the-vanishing/">Try The Vanishing <span aria-hidden="true">↗</span></a><a class="next" href="#pos">Next <span>·</span> Sunrise <span aria-hidden="true">↓</span></a></div></div></section>
 <section class="sunrise" id="pos" data-location="Sunrise" aria-labelledby="sun-title">
 <img class="morning-art" loading="lazy" src="assets/sunrise.webp" width="1200" height="800" alt="The Moon is asleep under a quilt on a bed of clouds as the sun rises over town."><div class="morning-shade"></div>
