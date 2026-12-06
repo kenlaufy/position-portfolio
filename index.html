@@ -30,6 +30,55 @@ h2{text-shadow:0 2px 30px rgba(245,215,122,.12)}
 .num{will-change:transform}
 .replay{display:inline-flex;align-items:center;gap:8px;margin-top:26px;border-radius:999px;background:#211a36;color:#f5d77a;font-weight:700;padding:12px 22px;min-height:46px;text-decoration:none}
 .replay:focus-visible{outline:3px solid #c4513f;outline-offset:2px}
+/* ---- polish: entrance, depth, key experiments, readings ---- */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes rollin{from{transform:translate(-260px,90px) rotate(-200deg)}}
+.hero{position:relative;min-height:min(100svh,920px);display:flex;flex-direction:column;padding-bottom:0}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px clamp(24px,4vw,64px);align-items:end}
+.hero .wrap h1{grid-row:1/4}
+.hero .scene{flex:0 0 auto;height:clamp(120px,31vw,420px);margin:auto calc(-1 * max(5vw,16px)) 0;width:calc(100% + 2 * max(5vw,16px))}
+.hero .cue{margin-inline:calc(-1 * max(5vw,16px))}
+@media(max-width:760px){.hero{min-height:auto}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap h1{grid-row:auto}.hero .scene{margin-top:24px}}
+.hero h1{font-size:clamp(48px,8.4vw,112px);max-width:11ch}
+.hero h1,.hero .hook,.hero .by,.cue{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .hook{animation-delay:.18s}.hero .by{animation-delay:.32s}.cue{animation-delay:.6s}
+.hero h1 em{font-style:italic;color:var(--moon)}
+.hmoon{transform-box:view-box;animation:rollin 1.6s cubic-bezier(.25,.8,.25,1) .2s both}
+.px{will-change:transform}
+.key{padding-block:clamp(70px,10vw,150px)}
+.key::before{content:attr(data-key);position:absolute;right:max(3vw,10px);top:clamp(10px,3vw,40px);font:600 clamp(160px,26vw,360px)/1 "Source Serif 4",Georgia,serif;color:transparent;-webkit-text-stroke:1.5px rgba(245,215,122,.16);pointer-events:none;z-index:0}
+.key .wrap{position:relative;z-index:1}
+.key h2{font-size:clamp(38px,5.6vw,64px)}
+.minor{padding-block:clamp(40px,5vw,72px)}
+.minor h2{font-size:clamp(28px,3.4vw,38px)}
+.minor .num{font-size:clamp(48px,6vw,80px)!important}
+.minor .story{font-size:clamp(18px,1.8vw,21px)}
+.minor .wrap{max-width:820px}
+.w{display:inline-block;white-space:pre}
+.js .rv .w{opacity:0;transform:translateY(.45em) rotate(2deg);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*55ms + .1s)}
+.js .rv.in .w{opacity:1;transform:none}
+blockquote{border-left:0;background:linear-gradient(var(--teal),var(--teal)) no-repeat left top/3px 100%}
+.night blockquote{background-image:linear-gradient(var(--moon),var(--moon))}
+.js .rv blockquote{background-size:3px 0;transition:background-size .9s cubic-bezier(.2,.7,.2,1) .25s}
+.js .rv.in blockquote{background-size:3px 100%}
+.read{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(143,208,196,.10),rgba(31,24,54,.88) 45%);border:1px solid rgba(143,208,196,.28);box-shadow:0 24px 50px -30px rgba(0,0,0,.8);transition:transform .35s ease,box-shadow .35s ease}
+.read:hover{transform:translateY(-3px);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.read::before{content:"\201C";position:absolute;right:14px;top:-26px;font:600 150px/1 "Source Serif 4",Georgia,serif;color:rgba(245,215,122,.12);pointer-events:none}
+.read .who{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.02em;padding:4px 12px 4px 10px;border-radius:999px;background:rgba(143,208,196,.14);margin-bottom:10px}
+.read .who::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--moon);box-shadow:0 0 10px var(--moon)}
+.night .read{background:linear-gradient(160deg,rgba(245,215,122,.10),#2a2142 50%)}
+.go{gap:8px;text-decoration:none;border-bottom:1px solid currentColor;min-height:0;padding:10px 0 4px;margin-top:6px}
+.go::after{content:"\2192";transition:transform .25s}
+.go:hover::after{transform:translateX(5px)}
+.go:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.mos,.stage,.widget{transition:transform .4s ease,box-shadow .4s ease}
+.mos:hover,.widget:hover{transform:translateY(-4px);box-shadow:0 34px 70px -34px rgba(0,0,0,.9)}
+.claim .cw{color:rgba(255,255,255,.28);transition:color .35s ease}
+.claim .cw.lit{color:#fff}
+.claim em .cw.lit{color:var(--moon)}
+@media (prefers-reduced-motion:reduce){.hmoon,.hero h1,.hero .hook,.hero .by,.cue{animation:none}.js .rv .w{opacity:1;transform:none}.js .rv blockquote{background-size:3px 100%}.claim .cw{color:#fff}}
+@media(max-width:760px){.key::before{font-size:150px;top:6px;right:8px}.read::before{font-size:110px}}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip;transition:background-color .25s linear}
@@ -176,66 +225,66 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
     <h1>What the experience needs</h1>
     <p class="hook">In week 5, I asked AI to build a game. It worked on the first try. After a few rounds, it was boring.</p>
     <p class="by">Ken Liu · T564 Vibe Coding · Position portfolio</p>
-    <p class="by">AI use: Claude helped build this page's code and helped shape my answers and journal notes into short paragraphs. The position, projects and ideas are mine.</p>
+    <p class="by">AI use: Claude helped me build this page and turn my answers and journal notes into short paragraphs. The position, the projects and the ideas are mine.</p>
   </div>
   <svg class="scene" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Night scene from my Moon game: rooftops, a telescope and a bed on a cloud">
     <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#211a36"/><stop offset="1" stop-color="#3a2d5c"/></linearGradient>
     <radialGradient id="glow"><stop offset="0" stop-color="#f5d77a" stop-opacity=".45"/><stop offset="1" stop-color="#f5d77a" stop-opacity="0"/></radialGradient></defs>
-    <rect width="1200" height="320" fill="url(#sky)"/><g id="hstars"></g>
+    <rect width="1200" height="320" fill="url(#sky)"/><g class="px" data-px=".25"><g id="hstars"></g></g>
     <path d="M140 200 C 330 90, 560 80, 760 120 S 980 150, 1030 150" fill="none" stroke="#8b7cc0" stroke-width="2" stroke-dasharray="6 9"/>
-    <circle cx="300" cy="118" r="70" fill="url(#glow)"/>
-    <g transform="translate(300 118)"><circle r="30" fill="#f2cf6b"/><path d="M0 -30 A30 30 0 0 1 0 30 A22 30 0 0 0 0 -30Z" fill="#e2b94f" opacity=".5"/><g id="heyes"><ellipse cx="-9" cy="-3" rx="5.5" ry="6" fill="#fff8e6"/><ellipse cx="9" cy="-3" rx="5.5" ry="6" fill="#fff8e6"/><circle class="pup" cx="-9" cy="-3" r="2.8" fill="#3b2c14"/><circle class="pup" cx="9" cy="-3" r="2.8" fill="#3b2c14"/></g><path d="M-5 12 q5 3 10 0" stroke="#5a4520" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
-    <g transform="translate(985 110)"><ellipse cx="40" cy="44" rx="78" ry="26" fill="#8d82ad"/><circle cx="0" cy="38" r="26" fill="#9a90b8"/><circle cx="50" cy="28" r="32" fill="#a39ac0"/><circle cx="92" cy="40" r="22" fill="#968cb5"/><rect x="18" y="8" width="84" height="26" rx="8" fill="#5e5490"/><rect x="-14" y="10" width="34" height="20" rx="6" fill="#ece6f7"/></g>
-    <path fill="#1a1328" d="M0 250H120V215L170 185L220 215V250H260V205H330V170H362V205H420V240H470L520 200L570 240V250H640V195H760V250H800L850 210L900 250H930V220H1040V250H1080V230H1200V320H0Z"/>
+    <g class="px" data-px=".12"><g class="hmoon"><circle cx="300" cy="118" r="70" fill="url(#glow)"/>
+    <g transform="translate(300 118)"><circle r="30" fill="#f2cf6b"/><path d="M0 -30 A30 30 0 0 1 0 30 A22 30 0 0 0 0 -30Z" fill="#e2b94f" opacity=".5"/><g id="heyes"><ellipse cx="-9" cy="-3" rx="5.5" ry="6" fill="#fff8e6"/><ellipse cx="9" cy="-3" rx="5.5" ry="6" fill="#fff8e6"/><circle class="pup" cx="-9" cy="-3" r="2.8" fill="#3b2c14"/><circle class="pup" cx="9" cy="-3" r="2.8" fill="#3b2c14"/></g><path d="M-5 12 q5 3 10 0" stroke="#5a4520" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></g></g>
+    <g class="px" data-px=".08"><g transform="translate(985 110)"><ellipse cx="40" cy="44" rx="78" ry="26" fill="#8d82ad"/><circle cx="0" cy="38" r="26" fill="#9a90b8"/><circle cx="50" cy="28" r="32" fill="#a39ac0"/><circle cx="92" cy="40" r="22" fill="#968cb5"/><rect x="18" y="8" width="84" height="26" rx="8" fill="#5e5490"/><rect x="-14" y="10" width="34" height="20" rx="6" fill="#ece6f7"/></g></g>
+    <g class="px" data-px="-.04"><path fill="#1a1328" d="M0 250H120V215L170 185L220 215V250H260V205H330V170H362V205H420V240H470L520 200L570 240V250H640V195H760V250H800L850 210L900 250H930V220H1040V250H1080V230H1200V320H0Z"/>
     <g fill="#e6b45a" opacity=".85" id="hwin"></g>
-    <g transform="translate(70 212)" stroke-linecap="round"><line x1="0" y1="38" x2="14" y2="8" stroke="#8d82ad" stroke-width="4"/><line x1="28" y1="38" x2="14" y2="8" stroke="#8d82ad" stroke-width="4"/><line x1="-6" y1="2" x2="40" y2="-18" stroke="#a39ac0" stroke-width="10"/></g>
+    <g transform="translate(70 212)" stroke-linecap="round"><line x1="0" y1="38" x2="14" y2="8" stroke="#8d82ad" stroke-width="4"/><line x1="28" y1="38" x2="14" y2="8" stroke="#8d82ad" stroke-width="4"/><line x1="-6" y1="2" x2="40" y2="-18" stroke="#a39ac0" stroke-width="10"/></g></g>
   </svg>
-  <a class="cue" href="#w1">Scroll to follow the Moon through six weeks <span>↓</span></a>
+  <a class="cue" href="#w1">Scroll down and follow the Moon through six weeks <span>↓</span></a>
 </header>
 
 <nav class="route" aria-label="Six weeks"><svg id="route" role="img" aria-label="Journey progress"></svg></nav>
 
 <main>
 
-<section class="band" id="w1" data-stop="Week 1">
+<section class="band minor" id="w1" data-stop="Week 1">
   <div class="wrap stop solo">
     <div class="rv">
       <div class="num">01</div>
       <div class="wk">Week 1 · The Fishmonger's Son <span class="tag-stop">Along the way</span></div>
       <h2>Where I started</h2>
-      <p class="story" style="margin-top:16px">I gave Lovable only the story from my design journal, and it gave me a playable interactive story in a short period of time.</p>
+      <p class="story" style="margin-top:16px">I handed Lovable the story from my design journal, and not long after, I had a playable game.</p>
       <blockquote>AI is a partner with technical knowledge that can help me bring my ideas into live products. It made building things have less barriers for people without a coding background.<cite>What I believed at the start</cite></blockquote>
-      <p>At the start, I saw AI mostly as a fast builder. I gave Lovable a story, and it gave me back a game. I thought the hardest part of making something was the code, and AI could do the code.</p>
+      <p>Back then I thought of AI as a fast builder. I figured the hard part of making anything was the code, and AI could handle the code.</p>
       <a class="go" href="https://fishmarket-econ.lovable.app/">Play The Fishmonger's Son</a>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="w2" data-stop="Week 2">
+<section class="band alt minor" id="w2" data-stop="Week 2">
   <div class="wrap stop solo">
     <div class="rv">
       <div class="num">02</div>
       <div class="wk">Week 2 · CardWise <span class="tag-stop">Along the way</span></div>
       <h2>A screen that looks complete</h2>
-      <p class="story" style="margin-top:16px">I built a tool that tells you which credit card to use for each purchase.</p>
+      <p class="story" style="margin-top:16px">I built a small tool that tells you which credit card to use for each purchase.</p>
       <blockquote>AI can help turn an idea into an interface, but a screen that looks complete does not prove that its reward recommendations are accurate or useful.<cite>My design journal, week 2</cite></blockquote>
       <blockquote>My role is to question the assumptions behind the recommendations and check the information they use.<cite>My design journal, week 2</cite></blockquote>
-      <div class="read"><div class="who">Looking ahead to Weizenbaum</div><p>Two weeks later, reading Weizenbaum, I wrote: “A response can sound natural and convincing without showing whether the system understood my intention.” CardWise was the first time I saw that problem in something I built: the screen looked finished, but nothing on it showed whether the recommendation was right. It came back much more clearly in week 5.</p></div>
+      <div class="read"><div class="who">Weizenbaum, two weeks later</div><p>When I read Weizenbaum in week 4, I wrote: “A response can sound natural and convincing without showing whether the system understood my intention.” That was CardWise. The screen looked finished, but nothing on it told me whether the recommendation was actually right. I ran into the same thing again, much harder, in week 5.</p></div>
       <a class="go" href="https://cardwiseprototype.lovable.app/">Try CardWise</a>
     </div>
   </div>
 </section>
 
-<section class="band" id="w3" data-stop="Week 3">
+<section class="band key" id="w3" data-stop="Week 3" data-key="1">
   <div class="wrap">
     <div class="two">
       <div class="rv">
         <div class="wk">Week 3 · Neon Pop Mosaic <span class="tag-key">Key experiment 1 of 3</span></div>
         <h2>Judging by playing</h2>
-        <p class="story" style="margin-top:16px">I remixed “240127a” by okazz into a neon mosaic. Click it, and the tiles burst like confetti, then float back so the artwork heals itself.</p>
+        <p class="story" style="margin-top:16px">I remixed “240127a” by okazz into a neon mosaic. Click it and the tiles burst like confetti, then drift back into place, as if the picture heals itself.</p>
         <blockquote>AI helped me explore the remix, but I still had to decide how I wanted it to look and how clicking on it should feel.<cite>My design journal, week 3</cite></blockquote>
         <blockquote>I learned to judge the result by playing with it, not just looking at it.<cite>My design journal, week 3</cite></blockquote>
-        <div class="read"><div class="who">Dreyfus, looking back</div><blockquote>“…microscopes and telescopes are useless without the selecting and interpreting eye itself.”<cite>What Computers Can't Do, p. 213</cite></blockquote><p>AI could write the code for the burst, but it couldn't choose what the click should feel like. In my journal I wrote that describing the feeling made the idea clearer: “bright neon colors, a playful burst, and a gentle return. Those choices gave the remix its direction.” I hadn't read Dreyfus yet, but I was already the selecting eye. Week 5 is where I understood it.</p></div>
+        <div class="read"><div class="who">Dreyfus, looking back</div><blockquote>“…microscopes and telescopes are useless without the selecting and interpreting eye itself.”<cite>What Computers Can't Do, p. 213</cite></blockquote><p>AI could write the code for the burst. What it couldn't do was decide how the click should feel. In my journal I wrote that putting the feeling into words is what made the idea clear: “bright neon colors, a playful burst, and a gentle return. Those choices gave the remix its direction.” I hadn't read Dreyfus yet, but looking back, I was already doing what he describes. It took week 5 for me to see it.</p></div>
         <a class="go" href="https://openprocessing.org/@kenliu/3055631">Open the real Neon Pop Mosaic</a>
       </div>
       <div class="rv"><div class="mos" id="mos"><canvas aria-label="Clickable mosaic, a small re-creation"></canvas><span>Click me · a small re-creation</span></div></div>
@@ -243,15 +292,15 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
   </div>
 </section>
 
-<section class="band alt" id="w4" data-stop="Week 4">
+<section class="band alt minor" id="w4" data-stop="Week 4">
   <div class="wrap">
     <div class="two solo">
       <div class="rv">
         <div class="wk">Week 4 · Teacher salary and retention <span class="tag-stop">Along the way</span></div>
         <h2>AI shows me options</h2>
-        <p class="story" style="margin-top:16px">Here AI was a creative partner in the way I mean: it showed me options I didn't know.</p>
+        <p class="story" style="margin-top:16px">This was the week AI felt most like a creative partner. It kept showing me ways to look at the data that I didn't know about.</p>
         <blockquote>I like that it helps me learn what visualization is the best for certain data structures.<cite>My design journal, week 4</cite></blockquote>
-        <p>But the judgment was still mine:</p>
+        <p>Deciding what the charts were allowed to say was still my job:</p>
         <blockquote>I still need to make sure the captions stay within what the data supports.<cite>My design journal, week 4</cite></blockquote>
         <a class="go" href="https://teachersalaryretention.lovable.app/">Explore the data story</a>
       </div>
@@ -259,53 +308,53 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
   </div>
 </section>
 
-<section class="band night" id="w5" data-stop="Week 5">
+<section class="band night key" id="w5" data-stop="Week 5" data-key="2">
   <div class="wrap">
     <div class="rv">
       <div class="wk">Week 5 · The Moon Is Quietly on Strike <span class="tag-key">Key experiment 2 of 3 · the turning point</span></div>
       <h2 style="color:var(--moon)">A game that worked, but wasn't fun</h2>
-      <p class="story" style="margin-top:16px">The Moon has to reach its bed before sunrise without the astronomer catching it moving. Hold to roll, let go to freeze, like Red Light, Green Light.</p>
-      <p class="story">The first version AI built was a game “similar to red light green light.” Try a version like it:</p>
+      <p class="story" style="margin-top:16px">The Moon has one job: get to bed before sunrise without the astronomer catching it moving. Hold to roll, let go to freeze. It's Red Light, Green Light in the night sky.</p>
+      <p class="story">AI's first version was a game “similar to red light green light.” Here's something close to it. Give it a try:</p>
     </div>
     <div class="stage rv" data-game="1"></div>
-    <p class="gl">Version 1, like the first AI version. A small re-creation for this page, not my actual game.</p>
+    <p class="gl">Version 1, like the first one AI built. A small re-creation for this page, not my actual game.</p>
     <div class="two" style="align-items:start;margin-top:28px">
       <div class="rv">
         <blockquote>The game was way too easy since there was ample time for the user to complete, which makes it less fun after a few rounds, because we all like challenging things.<cite>Me</cite></blockquote>
         <div class="read">
           <div class="who">Weizenbaum</div>
           <blockquote>“…its aim must be changed from that of concealment of misunderstanding to its explication.”<cite>“Contextual Understanding by Computers,” p. 478</cite></blockquote>
-          <p>The first version of my game looked finished. It ran, it had rules, and it had a goal. But AI never told me whether it was fun, or that it couldn't tell. Weizenbaum wanted programs to explain their misunderstanding instead of hiding it. My game showed the same problem: a working product can hide that AI never understood what playing it should feel like. I only found out by playing it myself.</p>
+          <p>My first version looked finished. It ran, it had rules, it had a goal. What AI never told me was whether it was fun, or that it had no way of knowing. Weizenbaum wanted programs to admit when they don't understand instead of covering it up. My game had the same problem: something that works can hide the fact that AI never understood how playing it should feel. I only found out by playing it.</p>
         </div>
       </div>
       <div class="rv">
         <div class="read" style="margin-top:0">
           <div class="who">Dreyfus</div>
           <blockquote>“…microscopes and telescopes are useless without the selecting and interpreting eye itself.”<cite>What Computers Can't Do, p. 213</cite></blockquote>
-          <p>Dreyfus says a chess player first decides which part of the board matters, and only then does the computer help. In the Moon game, I was that player. AI could build anything I asked for, but I was the one who saw that the problem was too much time. Once I decided where to look, AI helped me build the falling stars and searchlights. Before this project, Dreyfus felt abstract to me. After it, I understood what he meant.</p>
+          <p>Dreyfus describes a chess player who first picks the part of the board worth studying, and only then lets the computer work through the moves. In the Moon game, I was that player. AI could build whatever I asked for, but I was the one who noticed the real problem: too much time. Once I knew where to look, AI helped me build the falling stars and the searchlights. Before this project, Dreyfus felt abstract. After it, he made sense.</p>
         </div>
-        <p class="story" style="margin-top:22px">It was my idea to make the game more challenging, and I provided the ideas: eight nights, falling stars, sweeping searchlights, quick retries, a death counter, and marks showing past mistakes.</p>
+        <p class="story" style="margin-top:22px">Making it harder was my idea, and so were the pieces that did it: eight nights, falling stars, sweeping searchlights, quick retries, a death counter, and marks where you failed before.</p>
       </div>
     </div>
-    <p class="story rv" style="margin-top:20px">Now try a harder version, with less time, a quicker astronomer and falling stars:</p>
+    <p class="story rv" style="margin-top:20px">Now the version with my changes: less time, a quicker astronomer, and stars falling where you're headed.</p>
     <div class="stage rv" data-game="2"></div>
     <p class="gl">Version 2, with my changes. Also a small re-creation. <a href="https://moononstrike.lovable.app/moon.html">Play the real game, all eight nights</a>.</p>
   </div>
 </section>
 
-<section class="band" id="w6" data-stop="Week 6">
+<section class="band key" id="w6" data-stop="Week 6" data-key="3">
   <div class="wrap stop">
     <div class="rv">
       <div class="num">06</div>
       <div class="wk">Week 6 · The Vanishing <span class="tag-key">Key experiment 3 of 3</span></div>
       <h2>In the mind of the critic</h2>
       <p class="story" style="margin-top:16px">I built a browser trick where you pick one of six cards in your head, tap the shadow's eye three times, and see your card disappear.</p>
-      <p>Claude built the cards and the eye. I decided the idea of the trick and its pacing. The pacing is the pause before the reveal, the part that decides whether the trick feels like magic, and only someone watching it happen can judge that.</p>
+      <p>Claude built the cards and the eye. The idea of the trick and its pacing were mine. And pacing is really the pause before the reveal, the moment that makes it feel like magic or not. You can only judge that by watching someone go through it.</p>
       <div class="read">
         <div class="who">Minsky</div>
         <blockquote>“…this is really not a matter of what's in the mind of the artist, but of what's in the mind of the critic.”<cite>“Why People Think Computers Can't,” p. 5</cite></blockquote>
-        <p>My week 6 note asked how much of the trick's magic comes from the reveal itself and how much comes from the pause before it. Either way, it is decided by the person experiencing it.</p>
-        <p>Minsky says creativity is decided in the mind of the critic, the person experiencing the work. I agree. Whether the Moon game is fun is decided by the player, not by the code. Right now I can play my game and feel bored. AI can't. So for now, the person who can experience the work has to be the one who judges it.</p>
+        <p>My week 6 note asked whether the magic comes from the reveal or from the pause before it. Either way, the answer lives in the person watching.</p>
+        <p>Minsky says creativity is decided in the mind of the critic, the person experiencing the work. I agree. Whether my Moon game is fun, or my trick feels like magic, is decided by the player, not by the code. Right now I can play my game and get bored. AI can't. So for now, the person who can experience the work has to be the one who judges it.</p>
       </div>
       <a class="go" href="https://kenlaufy.github.io/the-vanishing/">Try The Vanishing</a>
     </div>
@@ -326,7 +375,7 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
   <div class="wrap">
     <div class="wk" style="color:#ffd3c4">Sunrise · my position</div>
     <h2 style="color:var(--moon)">The Moon reaches its bed</h2>
-    <p class="claim">AI is a technical assistant, but it can also be a creative partner that brings more examples from what is available outside of my knowledge. But <em>AI can't tell what the experience needs</em>, as of now.</p>
+    <p class="claim" id="claim">AI is a technical assistant, but it can also be a creative partner that brings more examples from what is available outside of my knowledge. But <em>AI can't tell what the experience needs</em>, as of now.</p>
     <p style="color:#f1e6ff">“AI has not reached the state to make it be able to judge a product like a human yet.”</p>
   </div>
 </section>
@@ -480,6 +529,21 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
  $('veye').addEventListener('click',()=>{if(stage!==1)return;taps++;const e=$('veye');e.classList.remove('blink');void e.offsetWidth;e.classList.add('blink');$('vtaps').textContent=`Tap ${taps} of 3`;
   if(taps>=3){stage=2;setTimeout(()=>{$('vact').textContent='Act III · The prestige';$('vsay').textContent='Your card is gone. I took it while you were looking into my eye.';$('vcards').innerHTML=set.rest.map((c,i)=>cardH(c,false,i)).join('');$('veye').hidden=true;$('vgo').hidden=false;$('vgo').textContent='Make another vanish'},450)}});
  start()}
+
+/* headings: words rise in when their block is revealed */
+document.querySelectorAll('.rv h2').forEach(h2=>{const words=h2.textContent.trim().split(/\s+/);h2.setAttribute('aria-label',h2.textContent.trim());h2.innerHTML=words.map((w,i)=>`<span class="w" aria-hidden="true" style="--i:${i}">${w.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}${i<words.length-1?' ':''}</span>`).join('')});
+
+/* hero depth: layers drift at different speeds as you scroll away */
+{const layers=[...document.querySelectorAll('.px')],hero=document.querySelector('.hero');let tk=false;
+ const move=()=>{tk=false;const y=scrollY;if(y>hero.offsetHeight*1.2)return;layers.forEach(l=>l.style.transform=`translateY(${(y*+l.dataset.px).toFixed(1)}px)`)};
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(move)}},{passive:true})}
+
+/* position: the claim lights up word by word as you scroll through sunrise */
+{const claim=document.getElementById('claim');if(claim){const wrap=n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.appendChild(document.createTextNode(t));else{const s=document.createElement('span');s.className='cw';s.textContent=t;f.appendChild(s)}});n.replaceWith(f)}else [...n.childNodes].forEach(wrap)};
+ [...claim.childNodes].forEach(wrap);const ws=[...claim.querySelectorAll('.cw')];let tk=false;
+ const light=()=>{tk=false;const r=claim.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh*.9-r.top)/(r.height+vh*.3)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n))};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)ws.forEach(w=>w.classList.add('lit'));else{addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(light)}},{passive:true});light()}}}
+
 }
 </script>
 </body>
