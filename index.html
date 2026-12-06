@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Public+Sans:wght@400;600;700&family=Playfair+Display:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="games.css?v=reader2">
 <style>
 /* VOICE  a personal story told as one scrolling journey
    IDEA   six weeks = one night; the Moon rolls along a route as you scroll and reaches bed at sunrise (my position)
@@ -156,7 +156,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 .stop{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .stop .num{font:600 clamp(64px,9vw,120px)/.9 "Source Serif 4",Georgia,serif;color:color-mix(in srgb,var(--teal) 30%,transparent)}
 /* position */
-.pos{position:relative;overflow:hidden;color:#fff;background:linear-gradient(transparent,#5a3550 55%,#c27b5f);min-height:92vh;display:flex;align-items:center}
+.pos{position:relative;overflow:hidden;color:#fff;background:linear-gradient(transparent,#5a3550 55%,#c27b5f);min-height:calc(100svh - 66px);display:flex;align-items:center}
 .pos .sun{position:absolute;left:50%;bottom:-260px;width:520px;height:520px;margin-left:-260px;border-radius:50%;background:radial-gradient(#ffe2a8,#f7a867aa 55%,transparent 70%);transform:translateY(var(--sun,260px));will-change:transform}
 .pos .wrap{width:100%}
 .pos::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(rgba(194,123,95,0),rgba(194,123,95,.85) 60%,#c27b5f);pointer-events:none;z-index:1}
@@ -288,6 +288,9 @@ body.hush #w6::before{opacity:.15}
 .before .trio{margin-top:16px}
 .before .go{padding-top:4px;margin-top:0}
 @media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}}
+.pos2{position:relative;color:#fff;background:linear-gradient(#c27b5f,#6e4a6e 60%,#3b2a55);min-height:calc(100svh - 66px);display:flex;align-items:center}
+.pos2 .wrap{width:100%}
+.pos2 .why{margin-top:0}
 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(18px,3vh,30px);max-width:980px}
 .why>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px;backdrop-filter:blur(4px)}
 .why h3{font-size:clamp(18px,1.8vw,21px);color:var(--moon);margin-bottom:6px}
@@ -580,7 +583,13 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
     <h2 style="color:var(--moon)">The Moon reaches its bed</h2>
     <p class="claim" id="claim">AI is a technical assistant, but it can also be a creative partner that brings more examples from what is available outside of my knowledge. But <em>AI can't tell what the experience needs</em>, as of now.</p>
     <p style="color:#f1e6ff">“AI has not reached the state to make it be able to judge a product like a human yet.”</p>
-    <div class="why page">
+    
+  </div>
+</section>
+
+<section class="band pos2" id="why" data-stop="Sunrise">
+  <div class="wrap">
+    <div class="why">
       <div><h3>Why a creative partner?</h3><p>Because it can give me ideas I didn’t have before. In week 4 it showed me ways to chart the data that I wouldn’t have found on my own. Choosing which one told the story honestly was still up to me.</p></div>
       <div><h3>Why “as of now”?</h3><p>When I judge something I made, I look at it from a lot of different perspectives at once: as a player who gets bored, as a designer thinking about pacing, as someone checking that a chart doesn’t claim too much. AI judged my game from one angle: does it run? It can’t look at a product the way people do, at least not yet.</p></div>
     </div>
@@ -692,7 +701,7 @@ document.querySelectorAll('.rv h2').forEach(h2=>{const words=h2.textContent.trim
 /* position: the claim lights up word by word as you scroll through sunrise */
 {const claim=document.getElementById('claim');if(claim){const wrap=n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.appendChild(document.createTextNode(t));else{const s=document.createElement('span');s.className='cw';s.textContent=t;f.appendChild(s)}});n.replaceWith(f)}else [...n.childNodes].forEach(wrap)};
  [...claim.childNodes].forEach(wrap);const ws=[...claim.querySelectorAll('.cw')];let tk=false;
- const light=()=>{tk=false;const r=claim.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh*.9-r.top)/(r.height+vh*.3)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n))};
+ const light=()=>{tk=false;const r=claim.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh*.9-r.top)/(r.height+vh*.3)));const n=r.top<vh*.6?ws.length:Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n))};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)ws.forEach(w=>w.classList.add('lit'));else{addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(light)}},{passive:true});light()}}}
 
 
@@ -753,6 +762,6 @@ if(matchMedia('(pointer:fine)').matches){
 
 }
 </script>
-<script src="games.js" defer></script>
+<script src="games.js?v=reader2" defer></script>
 </body>
 </html>
