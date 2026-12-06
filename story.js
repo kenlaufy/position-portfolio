@@ -163,7 +163,7 @@ const editions = {
   1: {seconds:60, speed:.12, away:[3.2,4.6], warning:1.3, watching:1.1, starInterval:0,
       caption:'The first version: one night, 45 seconds, a slow astronomer, nothing falling.'},
   2: {seconds:26, speed:.14, away:[1,2.2], warning:.5, watching:1.2, starInterval:1.6,
-      caption:'My revision: eight nights. Falling stars, searchlights, an astronomer who bluffs, and about 12 seconds a night.'}
+      caption:'My revision, night 6 of 8: 14 seconds, aimed falling stars, and an astronomer who bluffs.'}
 };
 
 function makeMoonGame(stage, rules) {
@@ -377,7 +377,7 @@ function initPlaytest() {
   const stages = [...document.querySelectorAll('[data-game]')];
   const buttons = [...document.querySelectorAll('[data-version]')];
   const note = document.querySelector('#version-note');
-  const pause = stages.map(stage => () => { const f = stage.querySelector('iframe'); if (f) { f.remove(); stage.classList.remove('live'); } });
+  const pause = stages.map(stage => () => stage._pause?.());
   const verdict = document.querySelector('.verdict');
   const responses = {
     original: 'You chose the original. I wanted more pressure. What did the extra time give you?',
