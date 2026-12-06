@@ -22,7 +22,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
  const upd=()=>{const p=+$('fp').value,r=sim(p);$('fpv').textContent='$'+p.toFixed(2);$('fpt').textContent=money(p);
   $('fq').textContent=r.q;$('fr').textContent=money(r.q*p);$('fc').textContent=money(r.q*COST);$('fpr').textContent=money(r.profit);
   const place=(arr,x0,cols,col)=>arr.forEach((s,k)=>{const d=dots[shop.indexOf(s)];d.style.transform=`translate(${x0+(k%cols)*13}px,${200+Math.floor(k/cols)*13}px)`;d.style.fill=col;d.style.opacity=1});
-  place(r.ming,50,11,'#c4513f');place(r.tan,330,11,'#3f6fb5');r.none.forEach((s,k)=>{const d=dots[shop.indexOf(s)];d.style.transform=`translate(${226+(k%5)*13}px,${206+Math.floor(k/5)*13}px)`;d.style.fill='#8b8794';d.style.opacity=.55});
+  place(r.ming,50,11,'#dc926e');place(r.tan,330,11,'#80b8ba');r.none.forEach((s,k)=>{const d=dots[shop.indexOf(s)];d.style.transform=`translate(${221+(k%6)*13}px,${200+Math.floor(k/6)*12}px)`;d.style.fill='#c5beb4';d.style.opacity=.85});
   $('fmsg').textContent=p===best?`Best price found: ${money(p)}. Just under Mrs. Tan's $9.`:p>TAN?'Above $9, most shoppers walk to Mrs. Tan until her 18 fish run out.':p<best?'More shoppers buy, but each fish earns less.':'Getting close. Try a little lower or higher.';
   drawCurve(p)};
  $('fp').addEventListener('input',upd);const fro=new ResizeObserver(()=>drawCurve(+$('fp').value));fro.observe(curve);upd()}

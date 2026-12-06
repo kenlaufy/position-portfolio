@@ -16,7 +16,7 @@
 <a class="skip-link" href="#chapters">Skip to chapters</a>
 <header class="masthead">
   <div class="mast-inner">
-    <a class="wordmark" href="#top" aria-label="Position Portfolio, beginning"><svg class="moon-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17.8" stroke="currentColor" stroke-width=".8"/><path d="M25.7 9.3a12 12 0 1 0 5.1 18.4A12.1 12.1 0 0 1 25.7 9.3Z" fill="currentColor"/><path d="m30.2 11 .7 2.5 2.5.7-2.5.8-.7 2.5-.8-2.5-2.5-.8 2.5-.7z" fill="currentColor"/></svg><span>Position Portfolio</span></a>
+    <a class="wordmark" href="#top" aria-label="Position Portfolio, beginning"><svg class="moon-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17.8" stroke="currentColor" stroke-width=".8"/><path d="M25.7 9.3a12 12 0 1 0 5.1 18.4A12.1 12.1 0 0 1 25.7 9.3Z" fill="currentColor"/><path d="m30.2 11 .7 2.5 2.5.7-2.5.8-.7 2.5-.8-2.5-2.5-.8 2.5-.7z" fill="currentColor"/></svg><span><span class="brand-prefix">Position </span>Portfolio</span></a>
     <nav class="mast-nav" aria-label="Story navigation">
       <span class="location" aria-hidden="true"><span class="phase-dial"></span><span class="location-text"></span></span>
       <details class="chapter-menu">
@@ -81,12 +81,33 @@
 <section class="chapter chapter-1" id="w1" data-location="Week 01 / 06" aria-labelledby="title-1"><div class="content-width"><div class="chapter-grid">
   <div class="chapter-copy"><p class="eyebrow chapter-label"><span>Week 01</span><i></i>The Fishmonger’s Son</p><h2 id="title-1">A story became a market.</h2><p class="story-lead">At first, I thought the hardest part of making a game was writing the code. I gave Lovable a story from my design journal. A short time later, I could change the price of a fish and watch the shoppers move.</p><blockquote>AI is a partner with technical knowledge that can help me bring my ideas into live products. It made building things have less barriers for people without a coding background.<cite>What I believed at the start</cite></blockquote></div>
   <div class="experiment"><header class="experiment-head"><div class="instrument-light" aria-hidden="true"></div><div><h3>Price a fish</h3><p>Move Ming’s price. When do the shoppers cross the market?</p></div></header><div class="widget" id="fish">
-      <svg class="fsc" viewBox="0 0 520 250" role="img" aria-label="Two fish stalls with shoppers choosing between them">
-        <rect width="520" height="250" fill="#cfe6f2"/><rect y="190" width="520" height="60" fill="#d9c9a3"/>
-        <circle cx="470" cy="38" r="22" fill="#f7d36b"/>
-        <g transform="translate(40 50)"><rect x="0" y="0" width="160" height="26" fill="#c4513f"/><path d="M0 26h160l-10 12H10z" fill="#e8e1d2"/><rect x="10" y="38" width="140" height="80" fill="#8a5a3c"/><rect x="104" y="48" width="40" height="24" rx="3" fill="#23202b"/><text id="fpt" x="124" y="65" text-anchor="middle" fill="#fff" font-family="Public Sans" font-weight="700" font-size="14">$8</text><circle cx="60" cy="26" r="11" fill="#f1c9a5"/><text x="80" y="140" text-anchor="middle" font-family="Public Sans" font-weight="700" font-size="13" fill="#3a2f26">Ming</text></g>
-        <g transform="translate(320 50)"><rect x="0" y="0" width="160" height="26" fill="#3f6fb5"/><path d="M0 26h160l-10 12H10z" fill="#e8e1d2"/><rect x="10" y="38" width="140" height="80" fill="#8a5a3c"/><rect x="104" y="48" width="40" height="24" rx="3" fill="#23202b"/><text x="124" y="65" text-anchor="middle" fill="#fff" font-family="Public Sans" font-weight="700" font-size="14">$9</text><circle cx="60" cy="26" r="11" fill="#f1c9a5"/><text x="80" y="140" text-anchor="middle" font-family="Public Sans" font-weight="700" font-size="13" fill="#3a2f26">Mrs. Tan · 18 fish</text></g>
-        <g id="shoppers"></g>
+      <svg class="fsc" viewBox="0 0 520 278" role="img" aria-label="Ming and Mrs. Tan sell fish at two harbor stalls. The dots move between them as Ming changes his price.">
+        <defs>
+          <linearGradient id="harbor-sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#263342"/><stop offset="1" stop-color="#79878b"/></linearGradient>
+          <pattern id="quay" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 1h26M9 1v6m-9 0h26m-5 0v6" fill="none" stroke="#8a8177" stroke-width=".6" opacity=".35"/></pattern>
+          <g id="market-stall">
+            <path d="M8 48h5v82H8zm144 0h5v82h-5z" fill="#d1a672"/>
+            <path d="M-3 44 12 17h138l17 27-4 9H1z" fill="currentColor" stroke="#252735" stroke-width="1.5"/>
+            <path d="m20 18-11 26h15l8-26zm30 0-7 26h14l5-26zm31 0-1 26h13l-1-26zm31 0 4 26h14l-7-26zm29 0 10 26h13l-13-26z" fill="#e0c6a1"/>
+            <path d="M0 45h165" stroke="#302a30" opacity=".7"/>
+            <path d="M16 104h133v25H16z" fill="#9c7354"/><path d="M11 100h144v7H11z" fill="#d0a878"/>
+            <path d="M20 111h125m-116 5h108m-115 6h121" stroke="#574a43" fill="none"/>
+            <path d="M43 96q2-21 19-21t22 21z" fill="#706c73"/><circle cx="62" cy="68" r="9" fill="#d7ac8b"/><path d="M51 66q4-16 18-8l3 8z" fill="#303c48"/>
+            <g fill="#b6d0c7" stroke="#455d63" stroke-width="1"><path d="m17 94 7-4v3q9-7 17 1-8 5-17 1v3z"/><path d="m44 96 7-4v3q9-7 17 1-8 5-17 1v3z"/><path d="m72 93 7-4v3q9-7 17 1-8 5-17 1v3z"/></g>
+            <rect x="107" y="65" width="40" height="25" rx="2" fill="#283233" stroke="#d6b68b"/>
+          </g>
+        </defs>
+        <rect width="520" height="204" fill="url(#harbor-sky)"/>
+        <circle cx="447" cy="31" r="11" fill="#edcd94"/>
+        <g fill="#323e47"><path d="M0 119h26V97l14-12 15 12v22h25v-15h42v21h75v-11h46v20h56v-23h27v20h43v-24h30v19h30v-28l21-15 17 15v21h33v14h40v24H0z"/></g>
+        <g stroke="#d4b48e" fill="none" opacity=".65"><path d="M220 146h96m-107 8h61m7 5h37m-279-7h32m388 3h46"/><path d="M234 138l14-22v22zm18 0v-32l16 32z"/><path d="M232 141h39l-5 5h-28z"/></g>
+        <path d="M0 5q130 48 260 14T520 9" fill="none" stroke="#242632"/>
+        <g fill="#f1ce90"><circle cx="46" cy="18" r="2"/><circle cx="114" cy="29" r="2"/><circle cx="187" cy="31" r="2"/><circle cx="253" cy="21" r="2"/><circle cx="333" cy="7" r="2"/></g>
+        <rect y="175" width="520" height="103" fill="#45464b"/><rect y="175" width="520" height="103" fill="url(#quay)"/>
+        <g transform="translate(38 42)"><use href="#market-stall" color="#b86e55"/><text id="fpt" x="127" y="82" text-anchor="middle" fill="#fff2d4" font-weight="700" font-size="13">$8</text></g>
+        <g transform="translate(317 42)"><use href="#market-stall" color="#55838a"/><text x="127" y="82" text-anchor="middle" fill="#fff2d4" font-weight="700" font-size="13">$9</text></g>
+        <g fill="#fff0d6" font-family="Georgia,serif" font-size="16" text-anchor="middle"><text x="120" y="189">Ming</text><text x="400" y="189">Mrs. Tan · 18 fish</text></g>
+        <g id="shoppers" stroke="#292b32" stroke-width="1"></g>
       </svg>
       <div class="wbody">
         <label class="wl" for="fp">Ming's price per fish <b id="fpv">$8.00</b></label>

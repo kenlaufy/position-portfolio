@@ -291,3 +291,10 @@ footer a { text-decoration-color: #8e7963; text-underline-offset: 3px; }
 .verdict-options input { accent-color: var(--gold); margin: 0; }
 .verdict-options label:has(:checked) { border-color: var(--gold); color: var(--gold); }
 .verdict-response:not(:empty) { margin: 12px 0 0; max-width: 60ch; color: #edddbf; }
+
+@media (max-width: 405px) {
+  .brand-prefix { display: none; }
+  .cover-actions { gap: 14px; }
+  .begin { gap: 12px; padding-inline: 18px; white-space: nowrap; }
+  .byline, .position-link { white-space: nowrap; }
+}
