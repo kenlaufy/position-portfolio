@@ -22,6 +22,9 @@
 .alt,.night{background:transparent}
 .band:not(.hero):not(.pos):not(.dawn){position:relative}
 .wk{letter-spacing:.01em}
+.tag-key,.tag-stop{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;vertical-align:1px;white-space:nowrap}
+.tag-key{background:#f5d77a;color:#211a36}
+.tag-stop{border:1px solid #6a5f8f;color:#b9b0cc}
 h2{text-shadow:0 2px 30px rgba(245,215,122,.12)}
 .num{will-change:transform}
 .replay{display:inline-flex;align-items:center;gap:8px;margin-top:26px;border-radius:999px;background:#211a36;color:#f5d77a;font-weight:700;padding:12px 22px;min-height:46px;text-decoration:none}
@@ -197,7 +200,7 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
   <div class="wrap stop">
     <div class="rv">
       <div class="num">01</div>
-      <div class="wk">Week 1 · The Fishmonger's Son</div>
+      <div class="wk">Week 1 · The Fishmonger's Son <span class="tag-stop">Along the way</span></div>
       <h2>Where I started</h2>
       <p class="story" style="margin-top:16px">I gave Lovable only the story from my design journal, and it gave me a playable interactive story in a short period of time.</p>
       <blockquote>AI is a partner with technical knowledge that can help me bring my ideas into live products. It made building things have less barriers for people without a coding background.<cite>What I believed at the start</cite></blockquote>
@@ -239,11 +242,12 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
     </div>
     <div class="rv">
       <div class="num">02</div>
-      <div class="wk">Week 2 · CardWise</div>
+      <div class="wk">Week 2 · CardWise <span class="tag-stop">Along the way</span></div>
       <h2>A screen that looks complete</h2>
       <p class="story" style="margin-top:16px">I built a tool that tells you which credit card to use for each purchase.</p>
       <blockquote>AI can help turn an idea into an interface, but a screen that looks complete does not prove that its reward recommendations are accurate or useful.<cite>My design journal, week 2</cite></blockquote>
       <blockquote>My role is to question the assumptions behind the recommendations and check the information they use.<cite>My design journal, week 2</cite></blockquote>
+      <div class="read"><div class="who">Looking ahead to Weizenbaum</div><p>Two weeks later, reading Weizenbaum, I wrote: “A response can sound natural and convincing without showing whether the system understood my intention.” CardWise was the first time I saw that problem in something I built: the screen looked finished, but nothing on it showed whether the recommendation was right. It came back much more clearly in week 5.</p></div>
       <a class="go" href="https://cardwiseprototype.lovable.app/">Try CardWise</a>
     </div>
   </div>
@@ -253,7 +257,7 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
   <div class="wrap">
     <div class="two">
       <div class="rv">
-        <div class="wk">Week 3 · Neon Pop Mosaic</div>
+        <div class="wk">Week 3 · Neon Pop Mosaic <span class="tag-key">Key experiment 1 of 3</span></div>
         <h2>Judging by playing</h2>
         <p class="story" style="margin-top:16px">I remixed “240127a” by okazz into a neon mosaic. Click it, and the tiles burst like confetti, then float back so the artwork heals itself.</p>
         <blockquote>AI helped me explore the remix, but I still had to decide how I wanted it to look and how clicking on it should feel.<cite>My design journal, week 3</cite></blockquote>
@@ -282,7 +286,7 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
         </div>
       </div>
       <div class="rv">
-        <div class="wk">Week 4 · Teacher salary and retention</div>
+        <div class="wk">Week 4 · Teacher salary and retention <span class="tag-key">Key experiment 2 of 3</span></div>
         <h2>AI shows me options</h2>
         <p class="story" style="margin-top:16px">Here AI was a creative partner in the way I mean: it showed me options I didn't know.</p>
         <blockquote>I like that it helps me learn what visualization is the best for certain data structures.<cite>My design journal, week 4</cite></blockquote>
@@ -297,7 +301,7 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
 <section class="band night" id="w5" data-stop="Week 5">
   <div class="wrap">
     <div class="rv">
-      <div class="wk">Week 5 · The Moon Is Quietly on Strike · the turning point</div>
+      <div class="wk">Week 5 · The Moon Is Quietly on Strike <span class="tag-key">Key experiment 3 of 3 · the turning point</span></div>
       <h2 style="color:var(--moon)">A game that worked, but wasn't fun</h2>
       <p class="story" style="margin-top:16px">The Moon has to reach its bed before sunrise without the astronomer catching it moving. Hold to roll, let go to freeze, like Red Light, Green Light.</p>
       <p class="story">The first version AI built was a game “similar to red light green light.” Try a version like it:</p>
@@ -332,7 +336,7 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
   <div class="wrap stop">
     <div class="rv">
       <div class="num">06</div>
-      <div class="wk">Week 6 · The Vanishing</div>
+      <div class="wk">Week 6 · The Vanishing <span class="tag-stop">Along the way</span></div>
       <h2>In the mind of the critic</h2>
       <p class="story" style="margin-top:16px">I built a browser trick where you pick one of six cards in your head, tap the shadow's eye three times, and see your card disappear.</p>
       <div class="read">
