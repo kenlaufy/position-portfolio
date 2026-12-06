@@ -47,3 +47,29 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
 .veye.blink svg{animation:blink .35s ease}
 @keyframes blink{50%{transform:scaleY(.15)}}
 .vbtn{margin-top:14px;border:0;border-radius:999px;background:var(--moon);color:#211a36;font:700 15px var(--sans);padding:10px 20px;min-height:44px;cursor:pointer}
+
+/* Real projects, embedded */
+.embed { position: relative; height: var(--eh, 640px); max-height: 82vh; border-radius: 16px; overflow: hidden; background: #0b0b14; border: 1px solid var(--line); box-shadow: 0 30px 60px -36px rgba(0,0,0,.8); }
+.embed[hidden] { display: none; }
+.embed .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: pointer; transition: transform .6s ease, filter .6s ease; filter: saturate(1.05); }
+.embed:hover .poster { transform: scale(1.025); }
+.embed::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(8,8,16,.72)); pointer-events: none; transition: opacity .4s; }
+.embed .play-here { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 2; display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; padding: 13px 24px; min-height: 48px; background: var(--gold); color: #1b1712; font: 600 16px var(--sans); cursor: pointer; box-shadow: 0 10px 30px -8px rgba(234,201,135,.6); white-space: nowrap; animation: pulse 2.4s ease-in-out infinite; }
+.embed .play-here:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+@keyframes pulse { 50% { box-shadow: 0 10px 40px -4px rgba(234,201,135,.9); } }
+.embed .embed-tag { position: absolute; left: 14px; top: 14px; z-index: 2; font: 600 12px var(--sans); letter-spacing: .02em; color: #1b1712; background: rgba(244,237,224,.92); padding: 5px 10px; border-radius: 999px; }
+.embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #0b0b14; opacity: 0; transition: opacity .5s; }
+.embed.ready iframe { opacity: 1; }
+.embed.live .poster, .embed.live .play-here, .embed.live::after { opacity: 0; pointer-events: none; }
+.embed.live .embed-tag { display: none; }
+.embed.live::before { content: "Loading…"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); font: 15px var(--sans); }
+.embed.ready::before { content: none; }
+@media (max-width: 640px) { .embed { height: min(var(--eh, 640px), 78vh); border-radius: 12px; } .embed .play-here { font-size: 15px; padding: 12px 18px; } }
+@media (prefers-reduced-motion: reduce) { .embed .play-here { animation: none; } .embed .poster { transition: none; } }
+/* chapters with a real project: text first, then the project at full width so it gets its desktop layout */
+.chapter-grid:has(.embed) { grid-template-columns: minmax(0, 1fr); gap: clamp(26px, 3vw, 44px); }
+.chapter-grid:has(.embed) .chapter-copy { max-width: 760px; }
+.chapter-grid:has(.embed) .chapter-copy blockquote { max-width: 640px; }
+.embed .poster { object-position: center top; }
+/* phones: show the whole cover until play, then give the project a tall frame */
+@media (max-width: 640px) { .embed:not(.live) { height: auto; aspect-ratio: 3 / 2; } .embed .poster { object-position: center; } .embed .embed-tag { font-size: 11px; } }

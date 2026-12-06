@@ -70,7 +70,7 @@ function initMosaic() {
   const tiles = [];
   const columns = 24;
   const rows = 17;
-  const colors = ['#53bdba','#519fd1','#7d77cf','#aa6fc4','#d676a7','#ed9b83','#f1cd8a'];
+  const colors = ['#22d3ee','#38bdf8','#3b82f6','#6366f1','#8b5cf6','#c026d3','#ec4899'];
   let width = 0;
   let height = 0;
   let frame = 0;
@@ -89,7 +89,7 @@ function initMosaic() {
     };
   }
   function paint() {
-    context.fillStyle = '#10101c';
+    context.fillStyle = '#05040b';
     context.fillRect(0, 0, width, height);
     const size = Math.min(width / (columns + 3), height / (rows + 3));
     for (const tile of tiles) {
@@ -161,9 +161,9 @@ function initMosaic() {
 
 const editions = {
   1: {seconds:60, speed:.12, away:[3.2,4.6], warning:1.3, watching:1.1, starInterval:0,
-      caption:'60 seconds to reach bed. The astronomer takes a long look away.'},
+      caption:'The first version: one night, 45 seconds, a slow astronomer, nothing falling.'},
   2: {seconds:26, speed:.14, away:[1,2.2], warning:.5, watching:1.2, starInterval:1.6,
-      caption:'26 seconds. Shorter glances away. Falling stars can send the Moon back.'}
+      caption:'My revision: eight nights. Falling stars, searchlights, an astronomer who bluffs, and about 12 seconds a night.'}
 };
 
 function makeMoonGame(stage, rules) {
@@ -377,7 +377,7 @@ function initPlaytest() {
   const stages = [...document.querySelectorAll('[data-game]')];
   const buttons = [...document.querySelectorAll('[data-version]')];
   const note = document.querySelector('#version-note');
-  const pause = stages.map(stage => makeMoonGame(stage, editions[stage.dataset.game]));
+  const pause = stages.map(stage => () => { const f = stage.querySelector('iframe'); if (f) { f.remove(); stage.classList.remove('live'); } });
   const verdict = document.querySelector('.verdict');
   const responses = {
     original: 'You chose the original. I wanted more pressure. What did the extra time give you?',

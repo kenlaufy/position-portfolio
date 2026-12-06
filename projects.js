@@ -6,41 +6,6 @@ const $=id=>document.getElementById(id);
 const money=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* week 1: price lab */
-{const N=40,COST=4,TAN=9,TSTOCK=18;seed=21;
- const shop=Array.from({length:N},(_,i)=>({w:4+12*(i+.5)/N,o:rnd()})).sort((a,b)=>a.o-b.o).map((s,i)=>({...s,arr:i}));
- const sim=p=>{let ming=[],tan=[],none=[];
-  if(p<TAN){shop.forEach(s=>(s.w>=p?ming:none).push(s))}
-  else if(p===TAN){shop.forEach((s,i)=>{if(s.w<p)none.push(s);else (i%2?ming:tan).push(s)})}
-  else{shop.forEach(s=>{if(s.w>=TAN&&tan.length<TSTOCK)tan.push(s);else if(s.w>=p)ming.push(s);else none.push(s)})}
-  return{ming,tan,none,q:ming.length,profit:ming.length*(p-COST)}};
- const g=$('shoppers');g.innerHTML=shop.map((s,i)=>`<circle r="6" cx="0" cy="0" data-i="${i}"/>`).join('');const dots=[...g.children];
- const prices=[];for(let p=4;p<=16;p+=.5)prices.push(p);const best=prices.reduce((b,p)=>sim(p).profit>sim(b).profit?p:b,4);
- const curve=$('fcv');
- const drawCurve=p=>{const W=curve.clientWidth,H=curve.clientHeight;if(!W)return;const mx=Math.max(...prices.map(q=>sim(q).profit)),X=q=>14+(W-28)*(q-4)/12,Y=v=>H-18-(H-30)*Math.max(0,v)/mx;
-  curve.innerHTML=`<path d="${prices.map((q,i)=>(i?'L':'M')+X(q).toFixed(1)+' '+Y(sim(q).profit).toFixed(1)).join('')}" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/><line x1="${X(p)}" x2="${X(p)}" y1="6" y2="${H-18}" stroke="#c4513f" stroke-dasharray="3 3"/><circle cx="${X(p)}" cy="${Y(sim(p).profit)}" r="5" fill="#c4513f"/><text x="14" y="${H-3}" font-size="12" fill="currentColor" opacity=".7">$4</text><text x="${W-14}" y="${H-3}" font-size="12" fill="currentColor" opacity=".7" text-anchor="end">$16</text><text x="${W/2}" y="${H-3}" font-size="12" fill="currentColor" opacity=".7" text-anchor="middle">profit at each price</text>`};
- const upd=()=>{const p=+$('fp').value,r=sim(p);$('fpv').textContent='$'+p.toFixed(2);$('fpt').textContent=money(p);
-  $('fq').textContent=r.q;$('fr').textContent=money(r.q*p);$('fc').textContent=money(r.q*COST);$('fpr').textContent=money(r.profit);
-  const place=(arr,x0,cols,col)=>arr.forEach((s,k)=>{const d=dots[shop.indexOf(s)];d.style.transform=`translate(${x0+(k%cols)*13}px,${200+Math.floor(k/cols)*13}px)`;d.style.fill=col;d.style.opacity=1});
-  place(r.ming,50,11,'#dc926e');place(r.tan,330,11,'#80b8ba');r.none.forEach((s,k)=>{const d=dots[shop.indexOf(s)];d.style.transform=`translate(${221+(k%6)*13}px,${200+Math.floor(k/6)*12}px)`;d.style.fill='#c5beb4';d.style.opacity=.85});
-  $('fmsg').textContent=p===best?`Best price found: ${money(p)}. Just under Mrs. Tan's $9.`:p>TAN?'Above $9, most shoppers walk to Mrs. Tan until her 18 fish run out.':p<best?'More shoppers buy, but each fish earns less.':'Getting close. Try a little lower or higher.';
-  drawCurve(p)};
- $('fp').addEventListener('input',upd);const fro=new ResizeObserver(()=>drawCurve(+$('fp').value));fro.observe(curve);upd()}
-
-/* week 2: CardWise */
-{const CATS=['Groceries','Dining','Gas','Other'];let cat='Groceries';
- const CARDS=[{n:'Steady 2%',r:()=>.02,why:'2% back on everything.'},
-  {n:'Everyday Rewards',r:(c,cap)=>c==='Groceries'&&!cap?.05:.01,why:'5% on groceries until the quarterly cap, then 1%.'},
-  {n:'Quarterly Five',r:c=>c==='Gas'?.05:.01,why:'5% in this quarter\'s category (gas), 1% otherwise.'}];
- $('cwc').innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
- const upd=pop=>{const amt=Math.max(0,Math.min(5000,+$('cwa').value||0)),cap=$('cwcap').checked;
-  const res=CARDS.map(c=>({...c,rate:c.r(cat,cap),back:amt*c.r(cat,cap)})).sort((a,b)=>b.back-a.back);const mx=res[0].back||1;
-  const rec=$('cwrec');rec.innerHTML=`<small>Recommended for ${esc(cat.toLowerCase())}</small><b>Use ${esc(res[0].n)}</b><small>Estimated cash back ${money(res[0].back)} · ${esc(res[0].why)}</small>`;
-  if(pop){rec.classList.remove('pop');void rec.offsetWidth;rec.classList.add('pop')}
-  $('cwlist').innerHTML=res.map(c=>`<div class="crow"><span>${esc(c.n)}</span><i style="width:${(c.back/mx*100).toFixed(0)}%"></i><span>${money(c.back)}</span></div>`).join('')};
- $('cwc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;$('cwc').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));upd(true)});
- $('cwa').addEventListener('input',()=>upd(false));$('cwcap').addEventListener('change',()=>upd(true));upd(false)}
-
 /* week 4: salary and retention (real data) */
 {let D=[],hi=null;const sv=$('ssv'),tip=$('stip');
  const fit=()=>{const n=D.length,mx=D.reduce((a,d)=>a+d.s,0)/n,my=D.reduce((a,d)=>a+d.r,0)/n;let sxy=0,sxx=0,syy=0;D.forEach(d=>{sxy+=(d.s-mx)*(d.r-my);sxx+=(d.s-mx)**2;syy+=(d.r-my)**2});const b=sxy/sxx;return{b,a:my-b*mx,r2:sxy*sxy/(sxx*syy)}};
@@ -80,14 +45,5 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
   F=fit();$('sfit').textContent=`${D.length} districts. The line rises about ${(F.b*10000).toFixed(1)} points of retention per $10,000 of average salary; salary explains about ${Math.round(F.r2*100)}% of the variation.`;
   $('sdl').innerHTML=D.map(d=>`<option value="${esc(d.n)}">`).join('');const sro=new ResizeObserver(draw);sro.observe(sv);bars();draw()}).catch(()=>{$('sfit').textContent='The district data could not load.'})}
 
-/* week 6: The Vanishing */
-{const R=['J','Q','K'],S=[['♠',0],['♥',1],['♦',1],['♣',0]];const ALL=[];R.forEach(r=>S.forEach(([s,red])=>ALL.push({r,s,red})));
- let set=[],stage=0,taps=0;
- const cardH=(c,back,i)=>`<div role="img" aria-label="${back ? 'Face-down card' : c.r + c.s}" class="card ${c.red?'red':''} ${back?'back':''}" style="animation-delay:${i*.07}s"><small>${c.r}${c.s}</small>${c.r}${c.s}</div>`;
- const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
- const start=()=>{const sh=shuffle(ALL.slice());set=sh.slice(0,6);set.rest=sh.slice(6,11);stage=0;taps=0;$('vact').textContent='Act I · The choice';$('vsay').textContent='Pick any of these six cards in your mind. Remember it well.';$('vcards').innerHTML=set.map((c,i)=>cardH(c,false,i)).join('');$('veye').hidden=true;$('vgo').hidden=false;$('vgo').textContent='I\'ve chosen my card'};
- $('vgo').addEventListener('click',()=>{if(stage===0){stage=1;$('vact').textContent='Act II · The vanish';$('vsay').textContent='Tap the shadow\'s eye three times.';$('vcards').innerHTML=set.map((c,i)=>cardH(c,true,i)).join('');$('veye').hidden=false;$('vtaps').textContent='Tap 0 of 3';$('vgo').hidden=true;$('veye').focus({preventScroll:true})}else start()});
- $('veye').addEventListener('click',()=>{if(stage!==1)return;taps++;const e=$('veye');e.classList.remove('blink');void e.offsetWidth;e.classList.add('blink');$('vtaps').textContent=`Tap ${taps} of 3`;
-  if(taps>=3){stage=2;setTimeout(()=>{$('vact').textContent='Act III · The prestige';$('vsay').textContent='Your card is gone. I took it while you were looking into my eye.';$('vcards').innerHTML=set.rest.map((c,i)=>cardH(c,false,i)).join('');$('veye').hidden=true;$('vgo').hidden=false;$('vgo').textContent='Make another vanish';$('vgo').focus({preventScroll:true})},450)}});
- start()}
+
 }
