@@ -411,6 +411,23 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
   #g-van #r-minsky{margin:0}
   #g-van #r-minsky p{max-width:none}
 }
+
+/* ===== one spacing rhythm for every section and paragraph ===== */
+:root{--sec-pad:clamp(48px,7vh,80px);--flow:14px;--flow-lg:22px}
+main>section[id], #w6, #map, #pos{padding-top:var(--sec-pad)!important;padding-bottom:var(--sec-pad)!important}
+main>section .wrap{margin-top:0}
+main>section .wrap>*:first-child{margin-top:0!important}
+#map,#pos{display:block!important;min-height:0!important}
+#pos .wrap{width:auto}
+main .wk{margin-bottom:10px}
+main h2{margin-top:0;margin-bottom:var(--flow)}
+main .wk + h2{margin-top:0}
+main h2 + p,main h2 + .story,main .wk + .story,main .wk + p{margin-top:0!important}
+main p + p,main .story + p,main p + blockquote,main blockquote + p{margin-top:var(--flow)}
+main blockquote{margin-top:var(--flow-lg);margin-bottom:var(--flow-lg)}
+main .read{margin-top:var(--flow-lg)}
+main .two,main .trio,main .moonrow,main .mapgrid{margin-top:var(--flow-lg)}
+main .go{margin-top:var(--flow)}
 </style>
 </head>
 <body>
