@@ -6,7 +6,8 @@
 <title>What the Experience Needs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Public+Sans:wght@400;600;700&family=Playfair+Display:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css">
 <style>
 /* VOICE  a personal story told as one scrolling journey
    IDEA   six weeks = one night; the Moon rolls along a route as you scroll and reaches bed at sunrise (my position)
@@ -161,6 +162,29 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 .pos .sun{z-index:0;background:radial-gradient(#fff3cf,#ffd690 30%,#f7a867d0 52%,rgba(247,168,103,0) 70%)}
 .pos .wrap{z-index:2}.pos .bedmoon{z-index:2}
 .pos .wrap{position:relative}
+#w5 .lite.mk{width:100%;max-width:max(340px,min(100%,calc((100svh - 480px) * 1.78)));margin:20px auto 8px}
+#w5 .gl{text-align:center}
+.moonrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,48px);align-items:center}
+.moonrow .lite.mk{max-width:none!important;margin:0 0 8px!important}
+.moonrow .gl{text-align:left!important}
+@media(max-width:900px){.moonrow{grid-template-columns:minmax(0,1fr)}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(18px,3vh,30px);align-items:start}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 24px 50px -32px rgba(0,0,0,.8)}
+.tcard h3{font-size:clamp(20px,1.9vw,24px);margin:4px 0 10px}
+.tcard .tw-k{font-size:13px;font-weight:700;color:var(--coral)}
+.tcard p{font-size:15px;line-height:1.5}
+.tcard blockquote{font-size:16px;margin:10px 0 12px;padding-left:14px}
+.tcard blockquote cite{font-size:12.5px}
+.js .trio .rv:nth-child(2){transition-delay:.12s}.js .trio .rv:nth-child(3){transition-delay:.24s}
+.before .wrap{max-width:1160px}
+.before{padding-block:clamp(24px,4vh,48px)!important}
+.before .story{font-size:clamp(17px,1.6vw,19px);margin-bottom:0}
+.before .tcard{padding:14px 18px}
+.before .tcard p{font-size:14.5px;line-height:1.45;margin-bottom:10px}
+.before .tcard blockquote{font-size:15px;line-height:1.4;margin:8px 0 10px}
+.before .trio{margin-top:16px}
+.before .go{padding-top:4px;margin-top:0}
+@media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}}
 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(18px,3vh,30px);max-width:980px}
 .why>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px;backdrop-filter:blur(4px)}
 .why h3{font-size:clamp(18px,1.8vw,21px);color:var(--moon);margin-bottom:6px}
@@ -260,43 +284,49 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
     <g fill="#e6b45a" opacity=".85" id="hwin"></g>
     <g transform="translate(70 212)" stroke-linecap="round"><line x1="0" y1="38" x2="14" y2="8" stroke="#8d82ad" stroke-width="4"/><line x1="28" y1="38" x2="14" y2="8" stroke="#8d82ad" stroke-width="4"/><line x1="-6" y1="2" x2="40" y2="-18" stroke="#a39ac0" stroke-width="10"/></g></g>
   </svg>
-  <a class="cue" href="#w1">Scroll down and follow the Moon through six weeks <span>↓</span></a>
+  <a class="cue" href="#before">Scroll down and follow the Moon through six weeks <span>↓</span></a>
 </header>
 
 <nav class="route" aria-label="Six weeks"><svg id="route" role="img" aria-label="Journey progress"></svg></nav>
 
 <main>
 
-<section class="band minor" id="w1" data-stop="Week 1">
-  <div class="wrap stop solo">
+<section class="band minor before" id="before" data-stop="Along the way" data-short="Before">
+  <div class="wrap">
     <div class="rv">
-      <div class="num">01</div>
-      <div class="wk">Week 1 · The Fishmonger's Son <span class="tag-stop">Along the way</span></div>
-      <h2>Where I started</h2>
-      <p class="story" style="margin-top:16px">I handed Lovable the story from my design journal, and not long after, I had a playable game.</p>
-      <blockquote>AI is a partner with technical knowledge that can help me bring my ideas into live products. It made building things have less barriers for people without a coding background.<cite>What I believed at the start</cite></blockquote>
-      <p>Back then I thought of AI as a fast builder. I figured the hard part of making anything was the code, and AI could handle the code.</p>
-      <a class="go" href="https://fishmarket-econ.lovable.app/">Play The Fishmonger's Son</a>
+      <div class="wk">Weeks 1, 2 and 4 <span class="tag-stop">Along the way</span></div>
+      <h2>Before the turning point</h2>
+      <p class="story" style="margin-top:14px">Three earlier projects set things up. One shows where I started, one was a first warning sign, and one is the clearest time AI acted like a creative partner.</p>
+    </div>
+    <div class="trio">
+      <article class="rv tcard">
+        <div class="tw-k">Week 1 · The Fishmonger's Son</div>
+        <h3>Where I started</h3>
+        <p>I handed Lovable the story from my design journal, and not long after, I had a playable game.</p>
+        <blockquote>AI is a partner with technical knowledge that can help me bring my ideas into live products. It made building things have less barriers for people without a coding background.<cite>What I believed at the start</cite></blockquote>
+        <p>Back then I thought of AI as a fast builder. I figured the hard part of making anything was the code, and AI could handle the code.</p>
+        <a class="go" href="https://fishmarket-econ.lovable.app/">Play it</a>
+      </article>
+      <article class="rv tcard">
+        <div class="tw-k">Week 2 · CardWise</div>
+        <h3>A first warning sign</h3>
+        <blockquote>AI can help turn an idea into an interface, but a screen that looks complete does not prove that its reward recommendations are accurate or useful.<cite>My design journal, week 2</cite></blockquote>
+        <p>When I read Weizenbaum in week 4, I wrote: “A response can sound natural and convincing without showing whether the system understood my intention.” That was CardWise. The screen looked finished, but nothing on it told me whether the recommendation was actually right.</p>
+        <a class="go" href="https://cardwiseprototype.lovable.app/">Try it</a>
+      </article>
+      <article class="rv tcard">
+        <div class="tw-k">Week 4 · Teacher salary and retention</div>
+        <h3>AI as a creative partner</h3>
+        <p>This was the week AI felt most like a creative partner. It kept showing me ways to look at the data that I didn’t know about.</p>
+        <blockquote>I like that it helps me learn what visualization is the best for certain data structures.<cite>My design journal, week 4</cite></blockquote>
+        <p>Deciding what the charts were allowed to say was still my job: “I still need to make sure the captions stay within what the data supports.”</p>
+        <a class="go" href="https://teachersalaryretention.lovable.app/">Explore it</a>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="band alt minor" id="w2" data-stop="Week 2">
-  <div class="wrap stop solo">
-    <div class="rv">
-      <div class="num">02</div>
-      <div class="wk">Week 2 · CardWise <span class="tag-stop">Along the way</span></div>
-      <h2>A screen that looks complete</h2>
-      <p class="story" style="margin-top:16px">I built a small tool that tells you which credit card to use for each purchase.</p>
-      <blockquote>AI can help turn an idea into an interface, but a screen that looks complete does not prove that its reward recommendations are accurate or useful.<cite>My design journal, week 2</cite></blockquote>
-      <blockquote>My role is to question the assumptions behind the recommendations and check the information they use.<cite>My design journal, week 2</cite></blockquote>
-      <div class="read page"><div class="who">Weizenbaum, two weeks later</div><p>When I read Weizenbaum in week 4, I wrote: “A response can sound natural and convincing without showing whether the system understood my intention.” That was CardWise. The screen looked finished, but nothing on it told me whether the recommendation was actually right. I ran into the same thing again, much harder, in week 5.</p></div>
-      <a class="go" href="https://cardwiseprototype.lovable.app/">Try CardWise</a>
-    </div>
-  </div>
-</section>
-
-<section class="band key" id="w3" data-stop="Week 3" data-key="1">
+<section class="band key" id="w3" data-stop="Week 3" data-short="W3" data-key="1">
   <div class="wrap">
     <div class="two">
       <div class="rv">
@@ -308,38 +338,21 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
         
         <a class="go" href="https://openprocessing.org/@kenliu/3055631">Open the real Neon Pop Mosaic</a>
       </div>
-      <div class="rv"><div class="mos" id="mos"><canvas aria-label="Clickable mosaic, a small re-creation"></canvas><span>Click me · a small re-creation</span></div></div>
+      <div class="rv"><div class="mos" id="mos" tabindex="0" role="button" aria-label="Neon mosaic: click or press Enter to make it burst"><canvas aria-hidden="true"></canvas><span>Click or tap the mosaic · a small re-creation</span></div></div>
     </div>
     <div class="rv page readrow"><div class="read"><div class="who">Dreyfus, looking back</div><blockquote>“…microscopes and telescopes are useless without the selecting and interpreting eye itself.”<cite>What Computers Can't Do, p. 213</cite></blockquote><p>AI could write the code for the burst. What it couldn't do was decide how the click should feel. In my journal I wrote that putting the feeling into words is what made the idea clear: “bright neon colors, a playful burst, and a gentle return. Those choices gave the remix its direction.” I hadn't read Dreyfus yet, but looking back, I was already doing what he describes. It took week 5 for me to see it.</p></div></div>
   </div>
 </section>
 
-<section class="band alt minor" id="w4" data-stop="Week 4">
+<section class="band night key" id="w5" data-stop="Week 5" data-short="W5" data-key="2">
   <div class="wrap">
-    <div class="two solo">
-      <div class="rv">
-        <div class="wk">Week 4 · Teacher salary and retention <span class="tag-stop">Along the way</span></div>
-        <h2>AI shows me options</h2>
-        <p class="story" style="margin-top:16px">This was the week AI felt most like a creative partner. It kept showing me ways to look at the data that I didn't know about.</p>
-        <blockquote>I like that it helps me learn what visualization is the best for certain data structures.<cite>My design journal, week 4</cite></blockquote>
-        <p>Deciding what the charts were allowed to say was still my job:</p>
-        <blockquote>I still need to make sure the captions stay within what the data supports.<cite>My design journal, week 4</cite></blockquote>
-        <a class="go" href="https://teachersalaryretention.lovable.app/">Explore the data story</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band night key" id="w5" data-stop="Week 5" data-key="2">
-  <div class="wrap">
-    <div class="rv">
+    <div class="moonrow"><div class="rv">
       <div class="wk">Week 5 · The Moon Is Quietly on Strike <span class="tag-key">Key experiment 2 of 3 · the turning point</span></div>
       <h2 style="color:var(--moon)">A game that worked, but wasn't fun</h2>
       <p class="story" style="margin-top:16px">The Moon has one job: get to bed before sunrise without the astronomer catching it moving. Hold to roll, let go to freeze. It's Red Light, Green Light in the night sky.</p>
       <p class="story">AI's first version was a game “similar to red light green light.” Here's something close to it. Give it a try:</p>
-    </div>
-    <div class="stage rv" data-game="1"></div>
-    <p class="gl">Version 1, like the first one AI built. A small re-creation for this page, not my actual game.</p>
+    </div><div class="moonplay"><div class="rv lite mk" data-game="1"></div>
+    <p class="gl">Version 1, like the first one AI built. A small re-creation for this page, not my actual game.</p></div></div>
     <div class="two page" style="align-items:start;margin-top:28px">
       <div class="rv">
         <blockquote>The game was way too easy since there was ample time for the user to complete, which makes it less fun after a few rounds, because we all like challenging things.<cite>Me</cite></blockquote>
@@ -359,30 +372,22 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
       </div>
     </div>
     <p class="story rv page" style="margin-top:20px">Now the version with my changes: less time, a quicker astronomer, and stars falling where you're headed.</p>
-    <div class="stage rv" data-game="2"></div>
+    <div class="rv lite mk" data-game="2"></div>
     <p class="gl">Version 2, with my changes. Also a small re-creation. <a href="https://moononstrike.lovable.app/moon.html">Play the real game, all eight nights</a>.</p>
   </div>
 </section>
 
-<section class="band key" id="w6" data-stop="Week 6" data-key="3">
+<section class="band key" id="w6" data-stop="Week 6" data-short="W6" data-key="3">
   <div class="wrap stop">
     <div class="rv">
-      <div class="num">06</div>
-      <div class="wk">Week 6 · The Vanishing <span class="tag-key">Key experiment 3 of 3</span></div>
+            <div class="wk">Week 6 · The Vanishing <span class="tag-key">Key experiment 3 of 3</span></div>
       <h2>In the mind of the critic</h2>
       <p class="story" style="margin-top:16px">I built a browser trick where you pick one of six cards in your head, tap the shadow's eye three times, and see your card disappear.</p>
       <p>Claude built the cards and the eye. The idea of the trick and its pacing were mine. And pacing is really the pause before the reveal, the moment that makes it feel like magic or not. You can only judge that by watching someone go through it.</p>
       
       <a class="go" href="https://kenlaufy.github.io/the-vanishing/">Try The Vanishing</a>
     </div>
-    <div class="rv widget van" id="van">
-      <div class="vact" id="vact">Act I · The choice</div>
-      <p class="vsay" id="vsay">Pick any of these six cards in your mind. Remember it well.</p>
-      <div class="vcards" id="vcards"></div>
-      <button class="veye" id="veye" hidden aria-label="Tap the shadow's eye"><svg viewBox="0 0 120 70"><path d="M60 8C30 8 10 35 10 35s20 27 50 27 50-27 50-27S90 8 60 8z" fill="#2a2142" stroke="#7a6da3" stroke-width="3"/><circle id="vpupil" cx="60" cy="35" r="14" fill="#f5d77a"/><circle cx="60" cy="35" r="6" fill="#140f22"/></svg><span id="vtaps">Tap 0 of 3</span></button>
-      <button class="vbtn" id="vgo">I've chosen my card</button>
-      <p class="wtag" style="color:#b4abc6">A small re-creation of The Vanishing.</p>
-    </div>
+    <div class="rv lite vk" id="lite-vanishing" role="group" aria-label="A re-creation of The Vanishing"></div>
   </div>
   <div class="wrap page readrow"><div class="rv"><div class="read">
         <div class="who">Minsky</div>
@@ -457,7 +462,7 @@ const drawRoute=()=>{const W=rs.clientWidth,H=rs.clientHeight,pad=Math.max(28,W*
  let i=0;while(i<n-1&&cur>=top[i+1])i++;let f=i<n-1?Math.max(0,Math.min(1,(cur-top[i])/(top[i+1]-top[i]))):0;if(cur<top[0])f=0;
  const q=(i+f)/(n-1),mx=pad+(W-2*pad)*q,my=H*.42-Math.sin(q*Math.PI)*H*.14,short=W<760;
  let path='';for(let k=0;k<=40;k++){const t=k/40;path+=(k?'L':'M')+(pad+(W-2*pad)*t).toFixed(1)+' '+(H*.42-Math.sin(t*Math.PI)*H*.14).toFixed(1)}
- rs.innerHTML=`<path d="${path}" fill="none" stroke="#5b4f80" stroke-width="2" stroke-dasharray="5 7"/>`+secs.map((s,k)=>`<a href="#${s.id}" class="${k<=i?'on':''}" aria-label="${s.dataset.stop}"><circle cx="${xs[k]}" cy="${y(k)}" r="6" fill="${k<=i?'#f5d77a':'#211a36'}" stroke="${k<=i?'#f5d77a':'#7a6da3'}" stroke-width="2"/><text class="${k===n-1?'':'lab'}" x="${xs[k]}" y="${H-8}" text-anchor="middle">${short&&k<n-1?'W'+(k+1):s.dataset.stop}</text></a>`).join('')+
+ rs.innerHTML=`<path d="${path}" fill="none" stroke="#5b4f80" stroke-width="2" stroke-dasharray="5 7"/>`+secs.map((s,k)=>`<a href="#${s.id}" class="${k<=i?'on':''}" aria-label="${s.dataset.stop}"><circle cx="${xs[k]}" cy="${y(k)}" r="6" fill="${k<=i?'#f5d77a':'#211a36'}" stroke="${k<=i?'#f5d77a':'#7a6da3'}" stroke-width="2"/><text class="${k===n-1?'':'lab'}" x="${xs[k]}" y="${H-8}" text-anchor="middle">${short&&s.dataset.short?s.dataset.short:s.dataset.stop}</text></a>`).join('')+
  `<g transform="translate(${mx.toFixed(1)} ${my.toFixed(1)}) rotate(${(q*720).toFixed(0)})"><circle r="11" fill="#f2cf6b"/><path d="M0 -11 A11 11 0 0 1 0 11 A8 11 0 0 0 0 -11Z" fill="#e2b94f" opacity=".6"/><circle cx="-3.5" cy="-1" r="1.3" fill="#5a4520"/><circle cx="3.5" cy="-1" r="1.3" fill="#5a4520"/></g>`;
  nav.style.background=`color-mix(in srgb,#b9705e ${Math.round(q*q*70)}%,#211a36)`;
  PROG=q;document.body.style.backgroundColor=`color-mix(in srgb,#3b2a55 ${Math.round(q*100)}%,#110c1c)`};
@@ -493,70 +498,15 @@ document.querySelectorAll('[data-stop] .wk').forEach(el=>{const sec=el.closest('
  fit();addEventListener('resize',fit);
  if(reduce){frame(0);addEventListener('scroll',()=>frame(0),{passive:true})}
  else{raf=requestAnimationFrame(loop);document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf)raf=requestAnimationFrame(loop)})}}
-const rro=new ResizeObserver(drawRoute);rro.observe(rs);
+const rro=new ResizeObserver(drawRoute);rro.observe(rs);drawRoute();requestAnimationFrame(drawRoute);
 
 /* visibility helper: run animations only on screen */
 const whenVisible=(el,start,stop)=>{if(!('IntersectionObserver' in window)){start();return}new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?start():stop()),{threshold:.05}).observe(el)};
 
-/* mosaic */
-{const box=document.getElementById('mos'),cv=box.querySelector('canvas'),cx=cv.getContext('2d');let W,H,raf=0,t0=performance.now();
- const C=22,R=16,tiles=[];for(let j=0;j<R;j++)for(let i=0;i<C;i++)tiles.push({i,j,dx:0,dy:0,vx:0,vy:0});
- const fit=()=>{const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};const mro=new ResizeObserver(fit);mro.observe(cv);fit();
- const cols=['#22d3ee','#3b82f6','#8b5cf6','#ec4899','#c026d3'];
- const pos=(tl,t)=>{const s=Math.min(W*.84/C,H*.84/R),ox=(W-s*C)/2,oy=(H-s*R)/2;return[ox+tl.i*s+Math.sin(t*1.3+tl.j*.45)*s*.7,oy+tl.j*s+Math.cos(t*1.1+tl.i*.35)*s*.6,s]};
- cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,t=(performance.now()-t0)/1000;for(const tl of tiles){const[x,y,s]=pos(tl,t),dx=x-mx,dy=y-my,d=Math.hypot(dx,dy);if(d<s*5){const k=(s*5-d)/(s*5)*16;tl.vx+=dx/(d||1)*k;tl.vy+=dy/(d||1)*k}}});
- const loop=now=>{const t=(now-t0)/1000;cx.fillStyle='#07060d';cx.fillRect(0,0,W,H);for(const tl of tiles){tl.vx+=-tl.dx*.035;tl.vy+=-tl.dy*.035;tl.vx*=.9;tl.vy*=.9;tl.dx+=tl.vx;tl.dy+=tl.vy;const[x,y,s]=pos(tl,t);cx.fillStyle=cols[Math.floor(tl.j/R*cols.length+Math.sin(t*.8+tl.i*.2)*.9+cols.length)%cols.length];cx.globalAlpha=.9;cx.fillRect(x+tl.dx,y+tl.dy,s*.8,s*.8)}cx.globalAlpha=1;raf=requestAnimationFrame(loop)};
- whenVisible(box,()=>{if(!raf)raf=requestAnimationFrame(loop)},()=>{cancelAnimationFrame(raf);raf=0})}
 
-/* mini Moon games */
-function makeGame(stage,v){
- const P=v===1?{time:60,speed:.12,away:[3.2,4.6],warn:1.3,look:1.1,stars:0}:{time:26,speed:.14,away:[1,2.2],warn:.5,look:1.2,stars:1.6};
- stage.innerHTML=`<canvas aria-label="Mini Moon game, version ${v}"></canvas><div class="hud"><span class="t">Sunrise in ${P.time}</span><span class="s">Watching: no</span><span class="b">Bonks 0</span></div><button class="hold">Hold to roll<small>or focus this button and hold Space</small></button>`;
- const cv=stage.querySelector('canvas'),cx=cv.getContext('2d'),hb=stage.querySelector('.hold'),T=stage.querySelector('.t'),Sx=stage.querySelector('.s'),B=stage.querySelector('.b');let W,H,raf=0,last=0;
- const fit=()=>{const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw()};
- let g;const reset=()=>{g={x:0,safe:0,hold:false,ph:'away',pt:P.away[0]+Math.random()*(P.away[1]-P.away[0]),left:P.time,bonks:0,fall:[],nf:P.stars,flash:0,over:''}};reset();
- const bonk=()=>{g.x=g.safe;g.bonks++;g.flash=.6};
- const banner=(h,p,lbl)=>{const b=document.createElement('div');b.className='banner';b.innerHTML=`<div><h4>${h}</h4><p>${p}</p><button>${lbl}</button></div>`;stage.appendChild(b);b.querySelector('button').onclick=()=>{b.remove();reset()}};
- hb.addEventListener('pointerdown',e=>{e.preventDefault();g.hold=true});['pointerup','pointerleave','pointercancel'].forEach(t=>hb.addEventListener(t,()=>g.hold=false));
- hb.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();g.hold=true}});hb.addEventListener('keyup',e=>{if(e.code==='Space')g.hold=false});hb.addEventListener('blur',()=>g.hold=false);
- const step=dt=>{if(g.over)return;g.left-=dt;g.pt-=dt;g.flash=Math.max(0,g.flash-dt);
-  if(g.pt<=0){if(g.ph==='away'){g.ph='warn';g.pt=P.warn}else if(g.ph==='warn'){g.ph='look';g.pt=P.look}else{g.ph='away';g.pt=P.away[0]+Math.random()*(P.away[1]-P.away[0]);g.safe=g.x}}
-  if(g.hold){g.x=Math.min(1,g.x+P.speed*dt);if(g.ph==='look')bonk()}
-  if(P.stars){g.nf-=dt;if(g.nf<=0){g.nf=P.stars*(.7+Math.random()*.6);g.fall.push({x:Math.min(.97,g.x+.06+Math.random()*.16),t:0})}for(const f of g.fall){f.t+=dt/1.1;if(f.t>=1&&!f.hit){f.hit=1;if(Math.abs(f.x-g.x)<.045)bonk()}}g.fall=g.fall.filter(f=>f.t<1.3)}
-  if(g.x>=1){g.over='win';g.hold=false;banner('Made it to bed',`Bonks: ${g.bonks}. Time left: ${Math.ceil(g.left)} seconds.`,'Play again')}
-  else if(g.left<=0){g.over='lose';g.hold=false;banner('Sunrise!','The Moon was seen. Try again.','Retry')}
-  T.textContent='Sunrise in '+Math.max(0,Math.ceil(g.left));Sx.textContent=g.ph==='look'?'Watching: YES':g.ph==='warn'?'Telescope flashing!':'Watching: no';Sx.className='s'+(g.ph==='away'?'':' warn');B.textContent='Bonks '+g.bonks};
- const py=q=>H*.4-Math.sin(q*Math.PI)*H*.12;
- function draw(){if(!W)return;const pr=1-g.left/P.time;const sk=cx.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#211a36');sk.addColorStop(1,`hsl(${265-pr*240},${30+pr*40}%,${22+pr*25}%)`);cx.fillStyle=sk;cx.fillRect(0,0,W,H);
-  seed=5;cx.fillStyle='#fff';for(let i=0;i<60;i++){cx.globalAlpha=.3+rnd()*.5;cx.fillRect(rnd()*W,rnd()*H*.6,1.5,1.5)}cx.globalAlpha=1;
-  cx.fillStyle='#1a1328';cx.beginPath();cx.moveTo(0,H);[[0,.72],[.12,.72],[.12,.68],[.2,.62],[.28,.68],[.4,.68],[.4,.6],[.5,.6],[.5,.7],[.62,.7],[.7,.63],[.78,.7],[.9,.7],[.9,.66],[1,.66]].forEach(([a,b])=>cx.lineTo(a*W,b*H));cx.lineTo(W,H);cx.fill();
-  const x0=W*.12,x1=W*.84,X=q=>x0+(x1-x0)*q,r=Math.max(14,Math.min(W,H)*.06),mx=X(g.x),my=py(g.x);
-  cx.strokeStyle='rgba(139,124,192,.6)';cx.setLineDash([5,8]);cx.beginPath();for(let k=0;k<=40;k++)cx.lineTo(X(k/40),py(k/40));cx.stroke();cx.setLineDash([]);
-  const bx=x1+r*.6,by=py(1);cx.fillStyle='#a39ac0';cx.beginPath();cx.ellipse(bx,by+r*.6,r*2.2,r*.8,0,0,7);cx.fill();cx.fillStyle='#5e5490';cx.fillRect(bx-r*1.2,by-r*.1,r*2.4,r*.7);
-  const tx=W*.05,ty=H*.62;cx.strokeStyle='#a39ac0';cx.lineWidth=9;cx.lineCap='round';cx.beginPath();cx.moveTo(tx,ty);cx.lineTo(tx+34,ty-16);cx.stroke();cx.lineWidth=1;
-  if(g.ph!=='away'&&(g.ph==='look'||Math.floor(performance.now()/120)%2)){cx.fillStyle='#f5d77a';cx.beginPath();cx.arc(tx+36,ty-17,7,0,7);cx.fill()}
-  if(g.ph==='look'){cx.fillStyle='rgba(245,215,122,.14)';cx.beginPath();cx.moveTo(tx+36,ty-17);cx.lineTo(W,H*.02);cx.lineTo(W,H*.6);cx.fill()}
-  for(const f of g.fall){const fx=X(f.x),fy=Math.min(1,f.t)*py(f.x);cx.strokeStyle='#f5d77a';cx.lineWidth=2;cx.beginPath();cx.moveTo(fx,fy-30);cx.lineTo(fx,fy);cx.stroke();cx.fillStyle='#fff6c9';cx.beginPath();cx.arc(fx,fy,4,0,7);cx.fill();cx.globalAlpha=.3;cx.fillStyle='#ef8a7a';cx.beginPath();cx.arc(fx,py(f.x)+r+10,5,0,7);cx.fill();cx.globalAlpha=1}
-  cx.fillStyle=g.flash>0?'#ef8a7a':'#f2cf6b';cx.beginPath();cx.arc(mx,my,r,0,7);cx.fill();
-  cx.strokeStyle='#5a4520';cx.lineWidth=2.5;cx.beginPath();if(g.hold){cx.arc(mx-r*.3,my-r*.05,r*.15,0,Math.PI);cx.moveTo(mx+r*.45,my-r*.05);cx.arc(mx+r*.3,my-r*.05,r*.15,0,Math.PI)}else{cx.moveTo(mx-r*.45,my-r*.1);cx.lineTo(mx-r*.12,my-r*.1);cx.moveTo(mx+r*.12,my-r*.1);cx.lineTo(mx+r*.45,my-r*.1)}cx.moveTo(mx-r*.2,my+r*.4);cx.lineTo(mx+r*.2,my+r*.4);cx.stroke()}
- const loop=now=>{const dt=Math.min(.05,(now-(last||now))/1000);last=now;step(dt);draw();raf=requestAnimationFrame(loop)};
- const gro=new ResizeObserver(fit);gro.observe(cv);
- whenVisible(stage,()=>{if(!raf){last=0;raf=requestAnimationFrame(loop)}},()=>{cancelAnimationFrame(raf);raf=0;g.hold=false})}
-document.querySelectorAll('[data-game]').forEach(s=>makeGame(s,+s.dataset.game));
 const $=id=>document.getElementById(id);
 const money=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-/* week 6: The Vanishing */
-{const R=['J','Q','K'],S=[['♠',0],['♥',1],['♦',1],['♣',0]];const ALL=[];R.forEach(r=>S.forEach(([s,red])=>ALL.push({r,s,red})));
- let set=[],stage=0,taps=0;
- const cardH=(c,back,i)=>`<div class="card ${c.red?'red':''} ${back?'back':''}" style="animation-delay:${i*.07}s"><small>${c.r}${c.s}</small>${c.r}${c.s}</div>`;
- const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
- const start=()=>{const sh=shuffle(ALL.slice());set=sh.slice(0,6);set.rest=sh.slice(6,11);stage=0;taps=0;$('vact').textContent='Act I · The choice';$('vsay').textContent='Pick any of these six cards in your mind. Remember it well.';$('vcards').innerHTML=set.map((c,i)=>cardH(c,false,i)).join('');$('veye').hidden=true;$('vgo').hidden=false;$('vgo').textContent='I\'ve chosen my card'};
- $('vgo').addEventListener('click',()=>{if(stage===0){stage=1;$('vact').textContent='Act II · The vanish';$('vsay').textContent='Tap the shadow\'s eye three times.';$('vcards').innerHTML=set.map((c,i)=>cardH(c,true,i)).join('');$('veye').hidden=false;$('vtaps').textContent='Tap 0 of 3';$('vgo').hidden=true}else start()});
- $('veye').addEventListener('click',()=>{if(stage!==1)return;taps++;const e=$('veye');e.classList.remove('blink');void e.offsetWidth;e.classList.add('blink');$('vtaps').textContent=`Tap ${taps} of 3`;
-  if(taps>=3){stage=2;setTimeout(()=>{$('vact').textContent='Act III · The prestige';$('vsay').textContent='Your card is gone. I took it while you were looking into my eye.';$('vcards').innerHTML=set.rest.map((c,i)=>cardH(c,false,i)).join('');$('veye').hidden=true;$('vgo').hidden=false;$('vgo').textContent='Make another vanish'},450)}});
- start()}
 
 /* headings: words rise in when their block is revealed */
 document.querySelectorAll('.rv h2').forEach(h2=>{const words=h2.textContent.trim().split(/\s+/);h2.setAttribute('aria-label',h2.textContent.trim());h2.innerHTML=words.map((w,i)=>`<span class="w" aria-hidden="true" style="--i:${i}">${w.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}${i<words.length-1?' ':''}</span>`).join('')});
@@ -587,5 +537,6 @@ if(matchMedia('(pointer:fine)').matches){
 
 }
 </script>
+<script src="games.js" defer></script>
 </body>
 </html>

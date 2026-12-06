@@ -8,9 +8,10 @@ My position portfolio for T564 Vibe Coding: a scrolling story through six weeks 
 
 ## What's inside
 
-- `index.html`: the whole page (HTML, CSS and JavaScript in one file)
+- `index.html`: the page, its styles and the story animations
+- `games.js` and `games.css`: the playable re-creations of the mosaic, the Moon game and The Vanishing
 
-The page focuses on three key experiments (weeks 3, 5 and 6), each with a small playable re-creation and a course reading connected to it. Weeks 1, 2 and 4 appear as short stops along the way. The real projects:
+The page focuses on three key experiments (weeks 3, 5 and 6), each with a small playable re-creation and a course reading connected to it. Weeks 1, 2 and 4 share one short page, “Before the turning point”. The real projects:
 
 | Week | Project |
 |---|---|
