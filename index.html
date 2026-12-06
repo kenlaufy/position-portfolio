@@ -165,6 +165,8 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 .pos .wrap{position:relative}
 #w5 .lite.mk{width:100%;max-width:max(340px,min(100%,calc((100svh - 480px) * 1.78)));margin:20px auto 8px}
 #w5 .gl{text-align:center}
+.mcap{text-wrap:pretty;line-height:1.5;margin-top:10px}
+.mcap .real{white-space:nowrap;text-decoration-thickness:1px;text-underline-offset:3px}
 .moonrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,48px);align-items:center}
 .moonrow .lite.mk{max-width:none!important;margin:0 0 8px!important}
 .moonrow .gl{text-align:left!important}
@@ -515,7 +517,7 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
         </div>
         <div class="rv lite mk" id="game-1" role="tabpanel" aria-labelledby="tab-g1" data-game="1"></div>
         <div class="lite mk" id="game-2" role="tabpanel" aria-labelledby="tab-g2" data-game="2" hidden></div>
-        <p class="gl" id="mcap">Small re-creations for this page, not my actual game. <a href="https://moononstrike.lovable.app/moon.html">Play the real one, all eight nights</a>.</p>
+        <p class="gl mcap" id="mcap">Small re-creations for this page, not my actual game. <a class="real" href="https://moononstrike.lovable.app/moon.html">Play the real one, all eight nights</a>.</p>
       </div>
     </div>
     <div class="page moon-after" id="moon-vote">
