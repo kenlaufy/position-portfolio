@@ -390,6 +390,18 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
   .mapsum{margin-top:clamp(28px,5vh,56px)!important}
 }
 
+/* Sunrise: statement and reasons on one screen */
+@media(min-width:901px){
+  .pos .wrap{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,64px);align-items:center}
+  .pos .wrap>*:not(.why){grid-column:1}
+  .pos{padding-block:clamp(24px,4vh,40px)!important}
+  .pos .claim{font-size:clamp(24px,2.7vw,36px)!important;line-height:1.2!important;margin:14px 0 12px!important;max-width:30ch!important}
+  .pos h2{margin-bottom:0}
+  .pos .why{grid-column:2;grid-row:1 / span 4;margin:clamp(64px,11vh,100px) 0 0!important;display:grid;gap:12px}
+  .pos .why>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px}
+  .pos .why p{font-size:15px;line-height:1.45}
+  .pos .why>div{padding:12px 16px}
+  .pos .bedmoon{top:2%!important;width:clamp(180px,17vw,230px)!important;right:4%!important}
 /* Week 6: one reading column under the trick, so the eye moves straight down */
 @media(min-width:901px){
   #g-van .two{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;max-width:760px;margin:0 auto}
@@ -618,17 +630,15 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
     <p class="claim" id="claim">AI is a technical assistant, but it can also be a creative partner that brings more examples from what is available outside of my knowledge. But <em>AI can't tell what the experience needs</em>, as of now.</p>
     <p style="color:#f1e6ff">“AI has not reached the state to make it be able to judge a product like a human yet.”</p>
     
-  </div>
-</section>
-
-<section class="band pos2" id="why" data-stop="Sunrise">
-  <div class="wrap">
+  
     <div class="why">
       <div><h3>Why a creative partner?</h3><p>Because it can give me ideas I didn’t have before. In week 4 it showed me ways to chart the data that I wouldn’t have found on my own. Choosing which one told the story honestly was still up to me.</p></div>
       <div><h3>Why “as of now”?</h3><p>When I judge something I made, I look at it from a lot of different perspectives at once: as a player who gets bored, as a designer thinking about pacing, as someone checking that a chart doesn’t claim too much. AI judged my game from one angle: does it run? It can’t look at a product the way people do, at least not yet.</p></div>
     </div>
   </div>
 </section>
+
+
 
 <section class="band dawn" id="advice">
   <div class="wrap">
