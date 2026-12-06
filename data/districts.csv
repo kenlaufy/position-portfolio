@@ -1,0 +1,394 @@
+district_code,district_name,salary_group,average_salary,retention_rate_pct,teacher_fte
+00010000,Abington,Q2,88409,89.8,158.7
+00030000,Acushnet,Q1,77654,90.7,74.8
+00050000,Agawam,Q4,103238,87.9,277.8
+00070000,Amesbury,Q2,88756,87.8,169.4
+00080000,Amherst,Q2,87842,89.4,111.2
+00090000,Andover,Q4,107624,90.2,468.2
+00100000,Arlington,Q3,95661,88.7,490.4
+00140000,Ashland,Q3,94563,89.4,221.2
+00160000,Attleboro,Q3,95946,89,405.8
+00170000,Auburn,Q2,86267,89.1,186.3
+00180000,Avon,Q2,84497,87.7,75.7
+00200000,Barnstable,Q3,96107,88.4,427.1
+00230000,Bedford,Q4,104686,87.8,227.9
+00240000,Belchertown,Q2,82993,89.6,169.3
+00250000,Bellingham,Q3,98522,88.5,154.7
+00260000,Belmont,Q4,111738,91.8,294.4
+00270000,Berkley,Q2,85059,91.3,68.3
+00300000,Beverly,Q2,87991,89.2,378.3
+00310000,Billerica,Q4,108203,92.9,359.9
+00350000,Boston,Q4,133127,83.8,4384.6
+00360000,Bourne,Q3,94661,90.7,145.9
+00380000,Boxford,Q2,89077,82.2,70.4
+00400000,Braintree,Q4,102103,88.2,416.3
+00410000,Brewster,Q3,91701,88.2,47
+00430000,Brimfield,Q3,93547,96.4,27.6
+00440000,Brockton,Q4,105757,88.5,963.1
+00450000,Brookfield,Q1,70168,100,26
+00460000,Brookline,Q4,122329,87.4,581.9
+00480000,Burlington,Q4,106851,86.5,326.6
+00490000,Cambridge,Q4,107958,85.7,762.8
+00500000,Canton,Q4,106307,85.4,260.6
+00510000,Carlisle,Q4,123419,91.8,60.2
+00520000,Carver,Q2,85830,87.8,126.6
+00560000,Chelmsford,Q2,90640,89.8,378.7
+00570000,Chelsea,Q2,89573,79.1,490.5
+00610000,Chicopee,Q2,90848,87.1,615.6
+00630000,Clarksburg,Q1,76847,81.3,16.5
+00640000,Clinton,Q2,87059,89.2,163.6
+00650000,Cohasset,Q3,97046,92.1,133.1
+00670000,Concord,Q4,114372,93.2,185.3
+00680000,Conway,Q1,71978,90,16.7
+00710000,Danvers,Q3,97514,87.2,272
+00720000,Dartmouth,Q3,93106,92,276.4
+00730000,Dedham,Q4,105228,91.6,246.2
+00740000,Deerfield,Q1,74475,85.7,33.2
+00770000,Douglas,Q1,80255,88.3,97.4
+00780000,Dover,Q4,101426,85.1,44.5
+00790000,Dracut,Q2,84757,85.3,244.7
+00820000,Duxbury,Q3,96993,89.8,231.3
+00830000,East Bridgewater,Q1,79466,86.5,166.9
+00850000,Eastham,Q4,106846,90.5,18.1
+00860000,Easthampton,Q1,75127,85.7,117.8
+00870000,East Longmeadow,Q2,85672,89.4,200.7
+00880000,Easton,Q3,95625,91.9,264.9
+00890000,Edgartown,Q4,109042,78.6,46.2
+00910000,Erving,Q1,62616,85.7,19.4
+00930000,Everett,Q4,112487,85.9,578
+00940000,Fairhaven,Q1,82224,91.5,137
+00950000,Fall River,Q2,82549,78.9,865.6
+00960000,Falmouth,Q3,92617,89,286.1
+00970000,Fitchburg,Q2,84723,81.8,447.6
+00980000,Florida,Q1,44429,66.7,16.5
+00990000,Foxborough,Q3,96519,91.9,213.7
+01000000,Framingham,Q4,101833,81.8,791.1
+01010000,Franklin,Q3,92192,85,382.8
+01030000,Gardner,Q4,104103,84,148.1
+01050000,Georgetown,Q4,126247,72.5,70.6
+01070000,Gloucester,Q2,86417,88.1,267.9
+01100000,Grafton,Q1,81934,89.9,238.8
+01110000,Granby,Q1,70777,88.7,58
+01140000,Greenfield,Q1,73650,76.9,129.7
+01170000,Hadley,Q1,74766,95.9,55
+01180000,Halifax,Q3,99498,90.2,39.6
+01210000,Hancock,Q1,59463,60,7.8
+01220000,Hanover,Q4,104046,82.2,196.7
+01250000,Harvard,Q3,91787,83.3,88.3
+01270000,Hatfield,Q2,87392,86.4,39.5
+01280000,Haverhill,Q2,85921,86.4,668.5
+01310000,Hingham,Q4,107109,89.8,307.5
+01330000,Holbrook,Q2,82613,88.5,101.5
+01350000,Holland,Q1,80675,81,21
+01360000,Holliston,Q3,94950,86.5,211.3
+01370000,Holyoke,Q1,78553,75.7,417.7
+01380000,Hopedale,Q1,75040,87.1,98
+01390000,Hopkinton,Q4,109298,95.2,292.2
+01410000,Hudson,Q3,92228,87,233.4
+01420000,Hull,Q4,101140,83.8,79
+01440000,Ipswich,Q3,97085,92.8,162.3
+01450000,Kingston,Q1,74935,79.3,79.4
+01490000,Lawrence,Q2,84516,75,1149.5
+01500000,Lee,Q1,82282,91.8,72.3
+01510000,Leicester,Q1,76840,84.8,108.6
+01520000,Lenox,Q2,84669,90.4,81.9
+01530000,Leominster,Q2,88631,86.9,440.3
+01540000,Leverett,Q1,58563,76.5,15.5
+01550000,Lexington,Q4,107428,91,649.5
+01570000,Lincoln,Q3,97169,90.2,118.1
+01580000,Littleton,Q2,90487,90.7,123.2
+01590000,Longmeadow,Q2,84103,92,244.4
+01600000,Lowell,Q3,93138,87.7,1158.6
+01610000,Ludlow,Q2,84196,88.8,194.6
+01620000,Lunenburg,Q3,98894,80.2,114
+01630000,Lynn,Q3,100141,82.3,1312.1
+01640000,Lynnfield,Q4,103446,84.7,160.1
+01650000,Malden,Q4,106848,85.1,463.4
+01670000,Mansfield,Q3,98793,89.1,296.7
+01680000,Marblehead,Q2,90696,81.4,245.8
+01690000,Marion,Q3,100512,97,32.8
+01700000,Marlborough,Q2,87213,85.4,410.3
+01710000,Marshfield,Q2,89674,89.9,326
+01720000,Mashpee,Q2,87851,89.9,134.1
+01730000,Mattapoisett,Q4,106358,94.9,36.8
+01740000,Maynard,Q2,88985,86.7,115.8
+01750000,Medfield,Q4,108310,85.8,208.9
+01760000,Medford,Q3,98518,86.9,401.4
+01770000,Medway,Q2,90793,80,159.9
+01780000,Melrose,Q2,85682,87,283.7
+01810000,Methuen,Q2,86154,88,541.3
+01820000,Middleborough,Q4,103514,88.4,213.6
+01840000,Middleton,Q2,90294,90.3,69.3
+01850000,Milford,Q4,105452,91.7,395.2
+01860000,Millbury,Q3,92660,91.9,130.8
+01870000,Millis,Q4,100915,87.7,102.6
+01890000,Milton,Q3,100399,91.5,340.8
+01910000,Monson,Q1,69455,77.5,88
+01960000,Nahant,Q2,85848,73.3,10.9
+01970000,Nantucket,Q4,102575,87.3,159.7
+01980000,Natick,Q3,100680,90.7,457.6
+01990000,Needham,Q4,101790,90.5,449.8
+02010000,New Bedford,Q2,88190,86.8,1034
+02040000,Newburyport,Q3,92090,86.7,214.9
+02070000,Newton,Q4,104716,91.1,1058.8
+02080000,Norfolk,Q3,96255,93.3,86.8
+02090000,North Adams,Q1,76435,73.1,125.4
+02100000,Northampton,Q1,80036,86.6,239.8
+02110000,North Andover,Q3,94771,90.9,335.4
+02120000,North Attleborough,Q3,95538,87.9,301.7
+02130000,Northborough,Q4,102381,85.7,134.2
+02140000,Northbridge,Q2,88664,82.5,148.5
+02150000,North Brookfield,Q1,72468,75.6,39.4
+02170000,North Reading,Q3,94846,93,207.7
+02180000,Norton,Q3,98966,86.7,190
+02190000,Norwell,Q4,100868,96.5,168.3
+02200000,Norwood,Q3,92324,88.2,331
+02210000,Oak Bluffs,Q4,101141,90.8,52.8
+02230000,Orange,Q2,84749,85.7,42
+02240000,Orleans,Q4,107821,95.8,21.3
+02260000,Oxford,Q1,80053,90,124.3
+02270000,Palmer,Q1,80277,83.7,102.6
+02290000,Peabody,Q3,92811,90.2,479.8
+02300000,Pelham,Q1,70457,66.7,12.8
+02310000,Pembroke,Q3,96469,90.7,186.9
+02340000,Petersham,Q1,76837,84.6,11.4
+02360000,Pittsfield,Q1,74111,82,513.7
+02380000,Plainville,Q3,91850,90.6,51.5
+02390000,Plymouth,Q2,85129,90.2,630.4
+02400000,Plympton,Q3,96745,90.9,18.7
+02420000,Provincetown,Q4,164619,82.6,18.9
+02430000,Quincy,Q3,94955,92.9,758.5
+02440000,Randolph,Q3,97920,80.1,241.1
+02460000,Reading,Q3,96405,86.8,297.8
+02480000,Revere,Q3,93765,83.8,644.7
+02490000,Richmond,Q3,99025,85,19.4
+02500000,Rochester,Q2,85433,97.6,41.3
+02510000,Rockland,Q3,93399,90.9,175.3
+02520000,Rockport,Q3,91446,87.4,82.1
+02530000,Rowe,Q1,73503,66.7,9.1
+02580000,Salem,Q3,96388,78.7,357.9
+02610000,Sandwich,Q2,87840,88.2,193
+02620000,Saugus,Q2,89778,84.5,181.1
+02630000,Savoy,Q1,56905,100,7.1
+02640000,Scituate,Q4,107926,90.8,236.2
+02650000,Seekonk,Q3,91219,90.2,177.3
+02660000,Sharon,Q4,102426,89.8,273.8
+02690000,Sherborn,Q4,104937,80.6,34.3
+02710000,Shrewsbury,Q3,95247,87.8,437.3
+02720000,Shutesbury,Q1,63176,100,17.7
+02730000,Somerset,Q3,94038,88.2,132.4
+02740000,Somerville,Q4,104743,83,440.7
+02750000,Southampton,Q3,94266,100,36.5
+02760000,Southborough,Q3,100404,94,109.8
+02770000,Southbridge,Q1,75714,61.8,171.2
+02780000,South Hadley,Q1,78627,87.6,151.9
+02810000,Springfield,Q2,84692,81.9,2171.5
+02840000,Stoneham,Q1,81293,82.4,211.1
+02850000,Stoughton,Q3,96092,88,321.9
+02870000,Sturbridge,Q3,94211,90.3,72
+02880000,Sudbury,Q4,102734,86.3,225
+02890000,Sunderland,Q1,71986,81.5,23.9
+02900000,Sutton,Q2,91128,88.5,98
+02910000,Swampscott,Q3,91473,89.1,188.1
+02920000,Swansea,Q2,90913,92.8,150.3
+02930000,Taunton,Q3,97034,88.4,556.6
+02950000,Tewksbury,Q3,93284,93,254.1
+02960000,Tisbury,Q4,109424,83.3,39.8
+02980000,Topsfield,Q4,102507,86.9,54.7
+03000000,Truro,Q2,82775,94.7,16.1
+03010000,Tyngsborough,Q2,90962,89.8,126.6
+03040000,Uxbridge,Q2,90262,81.3,135.4
+03050000,Wakefield,Q3,94881,91.1,287.1
+03060000,Wales,Q1,65176,100,10.8
+03070000,Walpole,Q3,91393,91.2,305.7
+03080000,Waltham,Q3,97434,85.1,552.3
+03090000,Ware,Q1,77593,79.1,89.2
+03100000,Wareham,Q2,90119,85.9,178
+03120000,Warwick,Q1,51308,33.3,5.2
+03140000,Watertown,Q4,100692,89.1,264.5
+03150000,Wayland,Q4,115723,93.1,240.6
+03160000,Webster,Q2,89344,85.8,142.7
+03170000,Wellesley,Q4,109899,88.4,391.7
+03180000,Wellfleet,Q2,82671,85.7,12.6
+03210000,Westborough,Q3,94609,85.8,332.9
+03220000,West Boylston,Q2,89252,89.7,79.8
+03230000,West Bridgewater,Q2,83254,87.7,103.4
+03250000,Westfield,Q1,82215,87,417.9
+03260000,Westford,Q2,90677,89.7,367.7
+03270000,Westhampton,Q1,67157,88.9,17
+03300000,Weston,Q4,127449,92.3,173.8
+03310000,Westport,Q2,83017,88.7,124.5
+03320000,West Springfield,Q2,83026,90.9,343.3
+03350000,Westwood,Q4,113220,85.2,238
+03360000,Weymouth,Q3,94979,88.1,458.5
+03370000,Whately,Q1,59451,77.8,15.7
+03400000,Williamsburg,Q1,76506,88.9,16.8
+03420000,Wilmington,Q3,95988,91.1,262.2
+03430000,Winchendon,Q2,83722,68.5,90.7
+03440000,Winchester,Q4,103352,92.3,342.4
+03460000,Winthrop,Q1,82467,72,157.6
+03470000,Woburn,Q3,99232,90.7,383.4
+03480000,Worcester,Q4,101529,85.5,2042.9
+03490000,Worthington,Q1,51237,81.8,9.2
+03500000,Wrentham,Q2,90215,90.2,80
+04060000,Northampton-Smith Vocational Agricultural,Q1,79340,87.5,64
+04070000,Dudley Street Neighborhood Charter School (District),Q4,117469,73.7,19
+04090000,Alma del Mar Charter School (District),Q1,58329,67.4,85.4
+04100000,Excel Academy Charter (District),Q1,81966,70.8,130.1
+04110000,Boston Green Academy Horace Mann Charter School (District),Q4,119966,69.4,42.7
+04120000,Academy Of the Pacific Rim Charter Public (District),Q2,87517,64.3,54.6
+04130000,Four Rivers Charter Public (District),Q4,101236,63,17.7
+04140000,Berkshire Arts and Technology Charter Public (District),Q1,64550,70,35.3
+04160000,Boston Preparatory Charter Public (District),Q2,85336,49.3,64
+04170000,Bridge Boston Charter School (District),Q4,104899,67.6,34
+04180000,Christa McAuliffe Charter School (District),Q3,99391,64.7,32.3
+04200000,Benjamin Banneker Charter Public (District),Q1,76461,90.5,21
+04240000,Boston Day and Evening Academy Charter (District),Q4,163894,80.6,26.2
+04280000,Brooke Charter School (District),Q4,105564,77.1,181.2
+04290000,KIPP Academy Lynn Charter (District),Q3,93799,62.6,116.4
+04300000,Advanced Math and Science Academy Charter (District),Q1,75441,92.1,85.1
+04320000,Cape Cod Lighthouse Charter (District),Q1,81329,77.8,22.5
+04350000,Innovation Academy Charter (District),Q1,68753,81.3,70.9
+04360000,Community Charter School of Cambridge (District),Q4,113259,78.6,30.6
+04370000,City on a Hill Charter Public School (District),Q1,60782,43.3,20.5
+04380000,Codman Academy Charter Public (District),Q1,79754,50,46.2
+04390000,Conservatory Lab Charter (District),Q4,143067,70,30.2
+04400000,Community Day Charter Public School (District),Q1,65703,80.1,135.5
+04410000,Springfield International Charter (District),Q2,86657,82.6,79.1
+04440000,Neighborhood House Charter (District),Q1,82233,75.9,77.1
+04450000,Abby Kelley Foster Charter Public (District),Q2,83441,79.5,125.9
+04460000,Foxborough Regional Charter (District),Q1,65000,68.3,117
+04470000,Benjamin Franklin Classical Charter Public (District),Q4,111133,92.7,54.5
+04490000,Boston Collegiate Charter (District),Q2,85520,71.8,81.8
+04500000,Hilltown Cooperative Charter Public (District),Q1,67877,87.5,21.3
+04520000,Edward M. Kennedy Academy for Health Careers: A Horace Mann Charter Public School (District),Q4,118493,84.6,35.6
+04530000,Holyoke Community Charter (District),Q4,113583,77.8,35
+04540000,Lawrence Family Development Charter (District),Q1,63208,76.5,65
+04550000,Hill View Montessori Charter Public (District),Q2,83185,75,22.7
+04560000,Lowell Community Charter Public (District),Q2,86372,85.3,68.6
+04580000,Lowell Middlesex Academy Charter (District),Q4,113091,71.4,6.9
+04630000,KIPP Academy Boston Charter School (District),Q3,96886,78.2,54.5
+04640000,Marblehead Community Charter Public (District),Q1,72845,66.7,18
+04660000,Martha's Vineyard Charter Public School (District),Q4,100682,70.8,21.8
+04690000,Match Charter Public School (District),Q2,84266,63.2,121.6
+04700000,Mystic Valley Regional Charter (District),Q1,81359,66,98.4
+04740000,Sizer School: A North Central Charter Essential (District),Q1,62022,65.9,31.1
+04780000,Francis W. Parker Charter Essential (District),Q1,68472,78.7,41.3
+04790000,Pioneer Valley Performing Arts Charter Public (District),Q1,60151,75.6,43.3
+04810000,Boston Renaissance Charter Public (District),Q2,88025,67.5,83.3
+04820000,River Valley Charter (District),Q2,87750,88,25.2
+04830000,Rising Tide Charter Public (District),Q1,66593,69.8,58.1
+04840000,Roxbury Preparatory Charter (District),Q4,147596,58.1,48.2
+04850000,Salem Academy Charter (District),Q3,92376,63.3,39.7
+04860000,Learning First Charter Public School (District),Q4,112296,65.7,35
+04870000,Prospect Hill Academy Charter (District),Q2,85572,56.3,98.2
+04880000,South Shore Charter Public (District),Q2,85070,89.8,46.4
+04890000,Sturgis Charter Public (District),Q2,86960,85.1,88.1
+04910000,Atlantis Charter (District),Q1,60203,81,100.8
+04920000,"Martin Luther King, Jr. Charter School of Excellence (District)",Q1,64530,64.5,31
+04930000,"Phoenix Academy Charter Public High School, Chelsea (District)",Q1,58028,47.4,18.2
+04940000,Pioneer Charter School of Science (District),Q2,82927,79.7,71.2
+04960000,Global Learning Charter Public (District),Q1,68725,87.2,43.4
+04970000,Pioneer Valley Chinese Immersion Charter (District),Q1,74657,78.9,65.1
+04980000,Veritas Preparatory Charter School (District),Q1,73138,63.6,64.4
+04990000,Hampden Charter School of Science East (District),Q2,86120,83,47
+06000000,Acton-Boxborough,Q3,100138,90.3,396.8
+06030000,Hoosac Valley Regional,Q1,71349,74.7,92.6
+06050000,Amherst-Pelham,Q3,92296,83.1,108.4
+06100000,Ashburnham-Westminster,Q1,80274,90,166.2
+06150000,Athol-Royalston,Q1,76325,79.2,125.1
+06160000,Ayer Shirley School District,Q2,85887,85.3,139.8
+06180000,Berkshire Hills,Q2,90621,91.7,117.8
+06200000,Berlin-Boylston,Q2,85102,91.7,92.1
+06220000,Blackstone-Millville,Q3,94928,76.5,112.4
+06250000,Bridgewater-Raynham,Q3,100270,88.9,348.5
+06320000,Chesterfield-Goshen,Q2,85280,75,14.8
+06350000,Central Berkshire,Q2,86371,91.9,120.3
+06400000,Concord-Carlisle,Q4,126051,88.9,105.1
+06450000,Dennis-Yarmouth,Q4,110664,84.3,259.4
+06500000,Dighton-Rehoboth,Q2,91054,89.4,209.2
+06550000,Dover-Sherborn,Q4,117000,92.9,103.3
+06580000,Dudley-Charlton Reg,Q2,86012,91,262.4
+06600000,Nauset,Q4,101454,91.6,126.1
+06620000,Farmington River Reg,Q1,74582,86.7,14.2
+06650000,Freetown-Lakeville,Q2,84056,91.2,215
+06700000,Frontier,Q1,78317,94.4,51.6
+06720000,Gateway,Q1,73629,88.1,79.8
+06730000,Groton-Dunstable,Q2,91218,87.4,184.7
+06740000,Gill-Montague,Q1,72002,83.3,93.8
+06750000,Hamilton-Wenham,Q3,93642,85.8,148.1
+06800000,Hampden-Wilbraham,Q3,91843,89.6,202.6
+06830000,Hampshire,Q1,78970,90.3,69.3
+06850000,Hawlemont,Q3,97533,90,9
+06900000,King Philip,Q3,91869,88.8,141.1
+06950000,Lincoln-Sudbury,Q4,116612,93.1,128.7
+06980000,Manchester Essex Regional,Q3,98900,89.1,124.8
+07000000,Martha's Vineyard,Q4,135635,82.8,79.4
+07050000,Masconomet,Q4,111192,88.5,131.1
+07100000,Mendon-Upton,Q3,91256,88,161.1
+07120000,Monomoy Regional School District,Q2,88886,88.2,170.8
+07150000,Mount Greylock,Q2,83842,94,110.7
+07170000,Mohawk Trail,Q2,86280,88.8,68.9
+07200000,Narragansett,Q1,75777,94.2,98.3
+07250000,Nashoba,Q3,96175,87.8,246.9
+07280000,New Salem-Wendell,Q1,65422,88.2,15
+07300000,Northboro-Southboro,Q4,102790,94.8,108
+07350000,North Middlesex,Q2,83109,89.3,239.5
+07400000,Old Rochester,Q3,96118,88.9,89.6
+07450000,Pentucket,Q2,83787,87.9,184.4
+07500000,Pioneer Valley,Q1,75628,69.2,58.1
+07530000,Quabbin,Q2,83990,89.5,149.4
+07550000,Ralph C Mahar,Q1,77048,86.9,58.8
+07600000,Silver Lake,Q4,103356,85.2,128.1
+07630000,Somerset Berkley Regional School District,Q3,91835,88.9,77.7
+07650000,Southern Berkshire,Q1,62030,91.3,76.5
+07660000,Southwick-Tolland-Granville Regional School District,Q1,79998,91.7,119
+07670000,Spencer-E Brookfield,Q1,72463,81.7,117.5
+07700000,Tantasqua,Q2,83678,95.3,149.4
+07730000,Triton,Q3,98538,87.9,211.2
+07740000,Up-Island Regional,Q4,104782,89.2,53
+07750000,Wachusett,Q3,93919,94.3,467.7
+07780000,Quaboag Regional,Q2,87499,89.4,88.2
+07800000,Whitman-Hanson,Q4,101369,88.1,254.7
+08010000,Assabet Valley Regional Vocational Technical,Q4,101260,94.7,113.8
+08050000,Blackstone Valley Regional Vocational Technical,Q3,95131,92.6,107.9
+08060000,Blue Hills Regional Vocational Technical,Q4,106601,92.7,81.7
+08100000,Bristol-Plymouth Regional Vocational Technical,Q4,109818,93.3,103.8
+08150000,Cape Cod Regional Vocational Technical,Q3,94528,79.7,64.4
+08170000,Essex North Shore Agricultural and Technical School District,Q3,97747,87.4,152.3
+08180000,Franklin County Regional Vocational Technical,Q2,90340,89.8,57.6
+08210000,Greater Fall River Regional Vocational Technical,Q3,98650,94.4,143.1
+08230000,Greater Lawrence Regional Vocational Technical,Q4,104339,87.9,165
+08250000,Greater New Bedford Regional Vocational Technical,Q3,91867,86.8,196.6
+08280000,Greater Lowell Regional Vocational Technical,Q4,104314,93.5,212.5
+08290000,South Middlesex Regional Vocational Technical,Q3,93050,85.6,91.3
+08300000,Minuteman Regional Vocational Technical,Q4,111529,88,82.4
+08320000,Montachusett Regional Vocational Technical,Q3,98675,90.8,118.9
+08510000,Northern Berkshire Regional Vocational Technical,Q4,109233,98,48.4
+08520000,Nashoba Valley Regional Vocational Technical,Q4,101192,88.7,67.4
+08530000,Northeast Metropolitan Regional Vocational Technical,Q4,108331,85.9,120.3
+08550000,Old Colony Regional Vocational Technical,Q2,85016,80.6,62
+08600000,Pathfinder Regional Vocational Technical,Q1,80142,80,72.6
+08710000,Shawsheen Valley Regional Vocational Technical,Q4,113305,87.4,131.9
+08720000,Southeastern Regional Vocational Technical,Q4,102844,90,129
+08730000,South Shore Regional Vocational Technical,Q4,108940,89.7,64.3
+08760000,Southern Worcester County Regional Vocational School District,Q3,96161,87.1,115
+08780000,Tri-County Regional Vocational Technical,Q4,109289,90.8,85.9
+08790000,Upper Cape Cod Regional Vocational Technical,Q2,86254,90.9,86.8
+08850000,Whittier Regional Vocational Technical,Q3,98008,93.7,124.2
+09100000,Bristol County Agricultural,Q2,84240,95.8,46.4
+09150000,Norfolk County Agricultural,Q3,91810,91.5,58.2
+35020000,Baystate Academy Charter Public School (District),Q1,46147,48.3,58
+35030000,Collegiate Charter School of Lowell (District),Q1,60616,69.7,81.2
+35050000,UP Academy Charter School of Dorchester (District),Q4,128389,69.6,55.5
+35060000,Pioneer Charter School of Science II (District),Q1,79925,67.3,49
+35080000,"Phoenix Academy Public Charter High School, Springfield (District)",Q1,71384,61.1,15.1
+35090000,Argosy Collegiate Charter School (District),Q3,91785,75.4,47
+35100000,Springfield Preparatory Charter School (District),Q2,84723,72.7,42.3
+35130000,New Heights Charter School of Brockton (District),Q4,104260,61.7,44.1
+35140000,Libertas Academy Charter School (District),Q1,65637,49.1,53.1
+35150000,Old Sturbridge Academy Charter Public School (District),Q1,66197,67.9,26.3
+35170000,Map Academy Charter School (District),Q1,68040,73.9,25.1
+35180000,"Phoenix Academy Public Charter High School, Lawrence (District)",Q3,99750,30.8,12.4
+39010000,Greater Commonwealth Virtual District,Q1,81090,82.1,75.5
+39020000,TEC Connections Academy Commonwealth Virtual School District,Q4,135921,86.5,125.5
