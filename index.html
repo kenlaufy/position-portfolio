@@ -82,18 +82,12 @@ blockquote{border-left:0;background:linear-gradient(var(--teal),var(--teal)) no-
 @media(max-width:760px){.key::before{font-size:150px;top:6px;right:8px}.read::before{font-size:110px}}
 
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-snap-type:y mandatory;scroll-padding:0 0 calc(66px + env(safe-area-inset-bottom,0px))}
-/* page turns: every week is one screen that snaps into place */
-.hero,main>section{scroll-snap-align:start}
-footer{scroll-snap-align:end}
-main>section{min-height:calc(100svh - 66px - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center}
+html{scroll-behavior:smooth;scroll-padding-top:16px;scroll-padding-bottom:80px}
 main>section>.wrap{width:100%}
-.page{scroll-snap-align:start;scroll-margin-top:clamp(20px,5vh,56px)}
+.page{scroll-margin-top:clamp(20px,5vh,56px)}
 .readrow{max-width:820px;margin:clamp(28px,5vh,60px) auto 0;width:100%}
 .readrow .read{margin-top:0}
 .key{padding-block:clamp(48px,7vh,96px)!important}
-@media (prefers-reduced-motion:reduce){html{scroll-snap-type:y proximity}}
-@media (pointer:fine){html{scroll-snap-type:none}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip;transition:background-color .25s linear}
 img{max-width:100%;display:block}
 a{color:var(--teal)}
@@ -732,25 +726,6 @@ document.querySelectorAll('.rv h2').forEach(h2=>{const words=h2.textContent.trim
  const light=()=>{tk=false;const r=claim.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh*.9-r.top)/(r.height+vh*.3)));const n=r.top<vh*.6?ws.length:Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n))};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)ws.forEach(w=>w.classList.add('lit'));else{addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(light)}},{passive:true});light()}}}
 
-
-/* page turns on computers: one gesture = one page, but a page taller than the screen scrolls normally until its end */
-if(matchMedia('(pointer:fine)').matches){
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let pts=[];const calc=()=>{pts=[...document.querySelectorAll('.hero,main>section,.page,footer')].filter(e=>e.offsetParent!==null||e.tagName==='FOOTER').map(e=>{const m=parseFloat(getComputedStyle(e).scrollMarginTop)||0;return Math.max(0,Math.round(e.getBoundingClientRect().top+scrollY-m))});pts=[...new Set(pts)].sort((a,b)=>a-b);const max=document.documentElement.scrollHeight-innerHeight;pts=pts.map(p=>Math.min(p,max))};
- calc();addEventListener('resize',calc);addEventListener('load',calc);setTimeout(calc,1500);
- const view=()=>innerHeight-(document.querySelector('.route')?.offsetHeight||0);
- const plan=dir=>{calc();const y=scrollY,v=view();if(dir>0){const t=pts.find(p=>p>y+8);if(t===undefined||t-y>v+4)return null;return t}const t=[...pts].reverse().find(p=>p<y-8);if(t===undefined||y-t>v+4)return null;return t};
- let busy=false,lastWheel=0,unlock=0;
- const turn=t=>{busy=true;scrollTo({top:t,behavior:reduce?'auto':'smooth'});unlock=performance.now()+(reduce?150:750)};
- addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;const now=performance.now(),gap=now-lastWheel;lastWheel=now;
-  if(busy){if(now>unlock&&gap>180)busy=false;else{e.preventDefault();return}}
-  if(Math.abs(e.deltaY)<2)return;const t=plan(Math.sign(e.deltaY));if(t===null)return;e.preventDefault();turn(t)},{passive:false});
- addEventListener('keydown',e=>{if(e.target instanceof Element&&e.target.closest('input,textarea,select,button,canvas,a,[contenteditable]'))return;const k=e.key;let d=0;
-  if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))d=1;else if(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))d=-1;
-  else if(k==='Home'){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}else if(k==='End'){e.preventDefault();scrollTo({top:document.documentElement.scrollHeight,behavior:reduce?'auto':'smooth'});return}
-  if(!d)return;e.preventDefault();if(busy&&performance.now()<unlock)return;busy=false;const t=plan(d);if(t===null){scrollBy({top:d*view()*.85,behavior:reduce?'auto':'smooth'});return}turn(t)});
- setInterval(()=>{if(busy&&performance.now()>unlock&&performance.now()-lastWheel>180)busy=false},200);
-}
 
 /* scenes that wait: text after an experience opens when you have had it (or ask for it) */
 {const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
