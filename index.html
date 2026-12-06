@@ -161,6 +161,11 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 .pos .sun{z-index:0;background:radial-gradient(#fff3cf,#ffd690 30%,#f7a867d0 52%,rgba(247,168,103,0) 70%)}
 .pos .wrap{z-index:2}.pos .bedmoon{z-index:2}
 .pos .wrap{position:relative}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(18px,3vh,30px);max-width:980px}
+.why>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px;backdrop-filter:blur(4px)}
+.why h3{font-size:clamp(18px,1.8vw,21px);color:var(--moon);margin-bottom:6px}
+.why p{margin:0;font-size:15.5px;line-height:1.5;color:#fbf2ff}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr)}}
 .claim{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,3.6vw,44px);line-height:1.22;max-width:28ch;margin:20px 0}
 .claim em{font-style:normal;color:var(--moon)}
 .dawn{background:linear-gradient(#c27b5f,#f3d2b4 30%,#fbefdf);color:#1f2230}
@@ -383,7 +388,8 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
         <div class="who">Minsky</div>
         <blockquote>“…this is really not a matter of what's in the mind of the artist, but of what's in the mind of the critic.”<cite>“Why People Think Computers Can't,” p. 5</cite></blockquote>
         <p>My week 6 note asked whether the magic comes from the reveal or from the pause before it. Either way, the answer lives in the person watching.</p>
-        <p>Minsky says creativity is decided in the mind of the critic, the person experiencing the work. I agree. Whether my Moon game is fun, or my trick feels like magic, is decided by the player, not by the code. Right now I can play my game and get bored. AI can't. So for now, the person who can experience the work has to be the one who judges it.</p>
+        <p>Minsky says creativity is decided in the mind of the critic, the person experiencing the work. I agree with that part. Whether my Moon game is fun, or my trick feels like magic, is decided by the player, not by the code. Right now I can play my game and get bored. AI can't. So for now, the person who can experience the work has to be the one who judges it.</p>
+        <p><b>Where I disagree.</b> Minsky also says there’s no real difference between ordinary thought and creative thought. I think there is. AI’s first version of my game was the ordinary one: the most typical Red Light, Green Light you could make. Noticing it got boring, and deciding it needed a real challenge, was the creative part.</p>
       </div></div></div>
 </section>
 
@@ -395,6 +401,10 @@ input:focus-visible,.chip:focus-visible,.vbtn:focus-visible,.veye:focus-visible{
     <h2 style="color:var(--moon)">The Moon reaches its bed</h2>
     <p class="claim" id="claim">AI is a technical assistant, but it can also be a creative partner that brings more examples from what is available outside of my knowledge. But <em>AI can't tell what the experience needs</em>, as of now.</p>
     <p style="color:#f1e6ff">“AI has not reached the state to make it be able to judge a product like a human yet.”</p>
+    <div class="why page">
+      <div><h3>Why a creative partner?</h3><p>Because it can give me ideas I didn’t have before. In week 4 it showed me ways to chart the data that I wouldn’t have found on my own. Choosing which one told the story honestly was still up to me.</p></div>
+      <div><h3>Why “as of now”?</h3><p>When I judge something I made, I look at it from a lot of different perspectives at once: as a player who gets bored, as a designer thinking about pacing, as someone checking that a chart doesn’t claim too much. AI judged my game from one angle: does it run? It can’t look at a product the way people do, at least not yet.</p></div>
+    </div>
   </div>
 </section>
 
