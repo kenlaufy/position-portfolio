@@ -144,12 +144,12 @@ function vanishing(root) {
   const eye = `<svg viewBox="0 0 240 140" aria-hidden="true"><defs><radialGradient id="vk-iris"><stop offset="0" stop-color="#fff2c9"/><stop offset=".45" stop-color="#e8c78e"/><stop offset="1" stop-color="#8a6534"/></radialGradient></defs><path d="M10 70C50 12 190 12 230 70C190 128 50 128 10 70Z" fill="#1b1d2a" stroke="#e8c78e" stroke-width="2.5"/><g class="vk-iris"><circle cx="120" cy="70" r="40" fill="url(#vk-iris)"/><circle cx="120" cy="70" r="15" fill="#0d0f17"/><circle cx="108" cy="58" r="6" fill="#fff" opacity=".8"/></g></svg>`;
   let set, rest, taps = 0;
   root.addEventListener('pointermove', (e) => { const r = root.getBoundingClientRect(); root.style.setProperty('--mx', `${e.clientX - r.left}px`); root.style.setProperty('--my', `${e.clientY - r.top}px`); });
-  const act1 = () => {
+  const act1 = () => { root.dispatchEvent(new CustomEvent('vk:act', { detail: 1, bubbles: true }));
     const sh = shuffle(ALL.slice()); set = sh.slice(0, 6); rest = sh.slice(6, 11); taps = 0;
     root.innerHTML = `<div class="vk-in"><p class="vk-eyebrow"><span></span>ACT I · THE CHOICE<span></span></p><h4>Choose one. Don’t touch it.</h4><p class="vk-say">Pick any of these six cards in your mind. Remember it well. You’ll need its name.</p><div class="vk-fan">${set.map((c, i) => face(c, i, 6)).join('')}</div><button type="button" class="vk-btn">I’ve chosen my card <span aria-hidden="true">→</span></button></div>`;
     $('.vk-btn', root).addEventListener('click', act2);
   };
-  const act2 = () => {
+  const act2 = () => { root.dispatchEvent(new CustomEvent('vk:act', { detail: 2, bubbles: true }));
     root.innerHTML = `<div class="vk-in"><p class="vk-eyebrow"><span></span>ACT II · THE VANISH<span></span></p><p class="vk-say">Look into my eye. Tap it three times.</p><div class="vk-zone" data-taps="0"><div class="vk-orbit">${Array.from({ length: 6 }, (_, i) => `<i style="--a:${i * 60}deg"></i>`).join('')}</div><button type="button" class="vk-eye" aria-label="Tap the shadow's eye">${eye}</button></div><div class="vk-taps"><i></i><i></i><i></i></div></div>`;
     const btn = $('.vk-eye', root), zone = $('.vk-zone', root);
     btn.focus({ preventScroll: true });
@@ -159,7 +159,7 @@ function vanishing(root) {
       if (taps === 3) { setTimeout(() => btn.classList.add('closed'), 450); setTimeout(act3, 1100); }
     });
   };
-  const act3 = () => {
+  const act3 = () => { root.dispatchEvent(new CustomEvent('vk:act', { detail: 3, bubbles: true }));
     root.innerHTML = `<div class="vk-in"><p class="vk-eyebrow"><span></span>ACT III · THE PRESTIGE<span></span></p><h4>Your card is gone.</h4><p class="vk-line">I took it while you were looking into my eye. Look for it, if you like.</p><div class="vk-fan">${rest.map((c, i) => face(c, i, 5)).join('')}</div><button type="button" class="vk-btn">Make another vanish <span aria-hidden="true">↺</span></button></div>`;
     $('.vk-btn', root).addEventListener('click', act1);
     $('.vk-btn', root).focus({ preventScroll: true });
@@ -238,10 +238,11 @@ function mosaic(root) {
     for (let k = 0; k < 26; k++) { const a = Math.random() * 7, v = 120 + Math.random() * 260; sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a: 1, z: 1 + Math.random() * 2.2, h: Math.floor(Math.random() * 55) }); }
   };
   const pos = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  cv.addEventListener('pointerdown', (e) => { const [x, y] = pos(e); burst(x, y); root.classList.add('played'); });
+  const told = () => root.dispatchEvent(new CustomEvent('mos:burst', { bubbles: true }));
+  cv.addEventListener('pointerdown', (e) => { const [x, y] = pos(e); burst(x, y); root.classList.add('played'); told(); });
   cv.addEventListener('pointermove', (e) => { [px, py] = pos(e); });
   cv.addEventListener('pointerleave', () => { px = py = -1e9; });
-  root.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); burst(W / 2, H / 2); } });
+  root.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); burst(W / 2, H / 2); told(); } });
   const loop = (now) => { const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now; if (!reduce) step(dt); else { step(0.5); } draw(); raf = visible ? requestAnimationFrame(loop) : 0; };
   onScreen(root, () => { visible = true; if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }, () => { visible = false; });
   draw();
